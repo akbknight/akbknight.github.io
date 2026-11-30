@@ -19,9 +19,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://akbknight.github.io"),
-  title: "Akshay Kumar — Analytics Engineer, STEM MBA & Data Strategist",
+  title: "Akshay Kumar | Data Analytics, STEM MBA",
   description:
-    "MBA candidate at American University Kogod School of Business (May 2027) with 7+ years in data integration, forensic audits, and operational analytics. Former U.S. Department of State business analyst (Ambassador Commended).",
+    "STEM MBA candidate at American University Kogod School of Business (May 2027). Former Business Analyst at the U.S. Embassy New Delhi; built Java data pipelines for U.S. bankruptcy court records.",
   keywords: [
     "Data Science",
     "Analytics Engineer",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "Python",
     "SQL",
     "Predictive Analytics",
-    "U.S. Department of State",
+    "U.S. Embassy New Delhi",
     "Capital One",
     "Kogod School of Business",
     "American University",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     apple: "/brand/logo-contained.svg",
   },
   openGraph: {
-    title: "Akshay Kumar — Analytics Engineer & STEM MBA Candidate",
+    title: "Akshay Kumar | Data Analytics, STEM MBA",
     description:
-      "Former U.S. Department of State Business Analyst (Ambassador Commended) & Kogod STEM MBA Candidate. Building high-throughput data pipelines, forensic software audits, and automated intelligence systems.",
+      "Former Business Analyst at the U.S. Embassy New Delhi and Kogod STEM MBA candidate. Data pipelines, forecasting dashboards and analytics projects.",
     url: "https://akbknight.github.io",
     siteName: "Akshay Kumar Portfolio",
     locale: "en_US",
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
         url: "/brand/logo-contained.svg",
         width: 800,
         height: 800,
-        alt: "Akshay Kumar — Analytics Engineer & STEM MBA",
+        alt: "Akshay Kumar | Data Analytics, STEM MBA",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Akshay Kumar — Analytics Engineer & STEM MBA Candidate",
+    title: "Akshay Kumar | Data Analytics, STEM MBA",
     description:
-      "Former U.S. Department of State Business Analyst (Ambassador Commended) & Kogod STEM MBA Candidate.",
+      "Former Business Analyst at the U.S. Embassy New Delhi and Kogod STEM MBA candidate.",
     creator: "@akbknight",
     images: ["/brand/logo-contained.svg"],
   },
@@ -104,7 +104,7 @@ const jsonLdSchema = {
       ],
       "worksFor": {
         "@type": "Organization",
-        "name": "U.S. Department of State"
+        "name": "U.S. Embassy New Delhi"
       },
       "alumniOf": [
         {
@@ -142,7 +142,7 @@ const jsonLdSchema = {
       "@id": "https://akbknight.github.io/#website",
       "url": "https://akbknight.github.io",
       "name": "Akshay Kumar Portfolio",
-      "description": "Analytics Engineering, Forensic Audits & Strategic DataOps",
+      "description": "Business intelligence, data analytics and operations",
       "publisher": {
         "@id": "https://akbknight.github.io/#person"
       }

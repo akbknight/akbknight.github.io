@@ -52,10 +52,10 @@ export const About = () => {
           <p>
             My background combines 7+ years of software engineering discipline with operational analytics. Before graduate school, I developed decision-support dashboards and automated service workflows at the{" "}
             <span className="text-zinc-900 dark:text-white font-semibold">
-              U.S. Department of State
+              U.S. Embassy in New Delhi
             </span>{" "}
-            (earning a formal commendation from the U.S. Ambassador), engineered public record verification pipelines for{" "}
-            <span className="text-zinc-900 dark:text-white font-semibold">Capital One</span>, and deployed multi-site educational systems across regional organizations.
+            (recognized by the U.S. Ambassador), built bankruptcy court-record pipelines for{" "}
+            <span className="text-zinc-900 dark:text-white font-semibold">Capital One</span>, and led a Flutter app that moved two schools online during COVID-19.
           </p>
           <p>
             I focus on practical data problems: streaming public records into queryable columnar engines, modeling demand with time-series statistics, and building clear interfaces that help operations teams act on data. Outside analytics, I am a{" "}

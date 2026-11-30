@@ -28,29 +28,27 @@ Washington, DC | (202) 415-4366 | ak8335a@american.edu
 linkedin.com/in/akshaykumardl | github.com/akbknight | akbknight.github.io
 
 SUMMARY
-MBA candidate at American University (Graduating May 2027 · Available Full-Time June 1, 2027 for BI, Data Analytics & Operations roles) with 7+ years of software engineering experience in data integration and operational analytics. Built decision-support systems for the U.S. Department of State and banking-data products serving Capital One, connecting technical delivery to staffing capacity and customer verification.
+STEM MBA candidate at American University's Kogod School of Business (May 2027, available full-time June 1, 2027) targeting BI, data analytics and operations roles. Built demand-forecasting dashboards at the U.S. Embassy New Delhi and Java ETL pipelines for U.S. bankruptcy court records used by Capital One.
 
 EXPERIENCE
-U.S. Department of State · New Delhi, India
-Business Analyst · November 2022 – September 2025
-• Received formal commendation from U.S. Ambassador for technical contributions to consular operations
-• Supported a 30% increase in daily visa-request throughput by building a dashboard that exposed seasonal demand by visa type and guided consular staffing decisions
-• Replaced manual consular complaint tracking with Power Apps, Power Automate, and SharePoint workflows, consolidating service requests and cutting triage time by 65%
-• Streamlined American Citizen Services (ACS) reporting with automated workflows, reducing biweekly review cycles by 24%
-• Maintained consular IT technology assets and systems across 4 locations, achieving 99.4% tracking accuracy against official inventory registries
-• Deployed consular vetting software across U.S. diplomatic posts in India, configuring workflows and training staff so participating teams could use the platform in day-to-day operations
+U.S. Embassy New Delhi · New Delhi, India
+Business Analyst · November 2022 to September 2025
+• Built a visa-demand forecasting dashboard that consular managers used to plan staff leave and redeploy staff during seasonal peaks; daily visa-request processing rose about 25% (1,200 to 1,500) over the next three months; recognized by the U.S. Ambassador
+• Unified 10 years of fragmented CSV data into MySQL and modeled weekly demand by visa category using SQL and Python
+• Trained consular teams at 5 posts across India to adopt the dashboard in staffing decisions
+• Replaced a multi-sheet Excel asset register with a Power Apps inventory app enabling department-level, scan-based annual audits
+• Coordinated specifications, voltage compatibility and freight mode for U.S.-sourced IT and AV equipment, including an auditorium sound system
 
-AIS Info · Gurugram, India
-Software Engineer (Capital One Delivery) · November 2021 – November 2022
-• Engineered automated Java pipelines processing 12M court records across 94 U.S. federal districts, achieving 99.6% classification accuracy and sub-second retrieval for Capital One
-• Ingested 85M+ deceased-person records into high-throughput verification databases, screening $350M+ in commercial and consumer loan applications with zero data discrepancies
-• Integrated third-party APIs with RESTful endpoints, reducing verification latency by 40% and cutting manual audit overhead by 30+ hours weekly
+American InfoSource (AIS) · Gurugram, India
+Software Engineer · November 2021 to November 2022
+• Engineered Java ETL pipelines that parsed 12M+ U.S. bankruptcy court records into structured fields (e.g., names, dates of birth) and delivered them to AWS S3, giving Capital One timely bankruptcy status on its customers
+• Built Java processing for deceased-person records harvested by a web parser, cleansing and loading them into the client database so banking clients could keep identity and risk records current
 
-MS Star Computers · New Delhi, India
-Software Application Developer · July 2018 – November 2021
-• Administered and maintained 350+ workstations and network infrastructure across 8 regional centers, ensuring a 99.7% first-time compatibility rate
-• Moved classes online for 3 K-12 schools during COVID-19 by developing a centralized Flutter educational portal (98% adoption, 2,000+ daily student/faculty joins)
-• Automated administrative reporting workflows using Python and VBA, saving 15+ staff hours weekly
+MS Star Computers Pvt. Ltd. · New Delhi, India
+Software Application Developer · July 2018 to November 2021
+• Led development of a Flutter learning app that moved two schools (grades 1 to 12) to online classes during COVID-19, integrating Google and Zoom APIs so students and teachers joined classes in-app instead of through WhatsApp links
+• Modeled student records in SQL by roll number and section and triaged enrollment and usage issues into prioritized feature fixes
+• Installed workstations and two server towers for business clients and provided ongoing help-desk support
 
 EDUCATION
 American University, Kogod School of Business · Washington, DC
@@ -64,14 +62,11 @@ Bachelor of Technology, Computer Science and Engineering · August 2021
 First Class with Distinction
 
 PROJECTS
-Deborah Autonomous Deep-Research Engine (v3.5)
-• Built an autonomous organization intelligence engine resolving nonprofit identities and extracting multi-year IRS 990 financial statements with zero-API-key runtime extraction, bounded network egress, and multi-format reporting (PDF, Excel, HTML, JSON)
-
 IRS 990 Philanthropic Grant Miner & 3D Spatial Engine (https://github.com/akbknight/irs990-grant-dashboard)
-• Engineered end-to-end Python/ETL pipeline parsing 9.7M IRS Form 990 XML records ($550B+ charitable funding) with interactive 3D WebGL globe and real-time choropleth mapping
+• Engineered end-to-end Python/ETL pipeline processing 9.7M IRS Form 990 XML records (2019 to 2024) into a standardized dataset for grant analysis, with an interactive map view
 
 U.S. Retail Sales Forecast Engine (https://github.com/akbknight/us-retail-sales-forecast)
-• Developed time-series forecasting models using Holt-Winters exponential smoothing on 26+ years of monthly FRED macroeconomic data, achieving ~2.0% holdout backtest MAPE evaluated via MAE and RMSE
+• Developed time-series forecasting models using Holt-Winters exponential smoothing on 10+ years of FRED retail data, at 3.4% MAPE on a 12-month holdout
 
 SKILLS
 Programming & Data: Python, SQL, Java, R, C/C++, MySQL, REST APIs, DuckDB, Pandas, NumPy
@@ -366,7 +361,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                       Professional Summary
                     </h3>
                     <p className="text-zinc-800 dark:text-zinc-200 leading-relaxed text-xs sm:text-sm">
-                      MBA candidate at American University (May 2027) with 7+ years of software engineering experience in data integration and operational analytics. Built decision-support systems for the U.S. Department of State and banking-data products serving Capital One, connecting technical delivery to staffing capacity and customer verification.
+                      STEM MBA candidate at American University's Kogod School of Business (May 2027). Built demand-forecasting dashboards at the U.S. Embassy New Delhi and Java ETL pipelines for U.S. bankruptcy court records used by Capital One.
                     </p>
                   </div>
 
@@ -378,13 +373,13 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                     </h3>
 
                     <div className="space-y-6">
-                      {/* U.S. Department of State */}
+                      {/* U.S. Embassy New Delhi */}
                       <div className="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50/60 dark:bg-white/[0.02]">
                         <div className="flex flex-wrap items-baseline justify-between gap-1 mb-1">
                           <h4 className="font-semibold text-zinc-900 dark:text-white text-sm flex items-center gap-2">
                             <span>Business Analyst</span>
                             <span className="text-[10px] font-mono-code font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                              Ambassador Commendation
+                              Recognized by the U.S. Ambassador
                             </span>
                           </h4>
                           <span className="text-[11px] font-mono-code text-sky-700 dark:text-sky-400">
@@ -392,26 +387,23 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-300 font-medium mb-3">
-                          U.S. Department of State / U.S. Embassy · New Delhi, India
+                          U.S. Embassy New Delhi · New Delhi, India
                         </p>
                         <ul className="space-y-2 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc list-inside">
                           <li>
-                            Received formal commendation from U.S. Ambassador for technical contributions to consular operations.
+                            Built a visa-demand forecasting dashboard that consular managers used to plan staff leave and redeploy staff during seasonal peaks; daily visa-request processing rose about 25% (1,200 to 1,500) over the next three months; recognized by the U.S. Ambassador.
                           </li>
                           <li>
-                            Supported a 30% increase in daily visa-request throughput by building a dashboard that exposed seasonal demand by visa type and guided consular staffing decisions.
+                            Unified 10 years of fragmented CSV data into MySQL and modeled weekly demand by visa category using SQL and Python.
                           </li>
                           <li>
-                            Replaced manual consular complaint tracking with Power Apps, Power Automate, and SharePoint workflows, consolidating service requests and cutting triage time by 65%.
+                            Trained consular teams at 5 posts across India to adopt the dashboard in staffing decisions.
                           </li>
                           <li>
-                            Streamlined American Citizen Services (ACS) reporting with automated workflows, reducing biweekly review cycles by 24%.
+                            Replaced a multi-sheet Excel asset register with a Power Apps inventory app enabling department-level, scan-based annual audits.
                           </li>
                           <li>
-                            Maintained consular IT technology assets and systems across 4 locations, achieving 99.4% tracking accuracy against official inventory registries.
-                          </li>
-                          <li>
-                            Deployed consular vetting software across U.S. diplomatic posts in India, configuring workflows and training staff so participating teams could use the platform in day-to-day operations.
+                            Coordinated specifications, voltage compatibility and freight mode for U.S.-sourced IT and AV equipment, including an auditorium sound system.
                           </li>
                         </ul>
                       </div>
@@ -422,7 +414,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           <h4 className="font-semibold text-zinc-900 dark:text-white text-sm flex items-center gap-2">
                             <span>Software Engineer</span>
                             <span className="text-[10px] font-mono-code font-medium px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
-                              Capital One Delivery
+                              Client: Capital One
                             </span>
                           </h4>
                           <span className="text-[11px] font-mono-code text-sky-700 dark:text-sky-400">
@@ -430,17 +422,14 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-300 font-medium mb-3">
-                          AIS Info · Gurugram, India
+                          American InfoSource (AIS) · Gurugram, India
                         </p>
                         <ul className="space-y-2 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc list-inside">
                           <li>
-                            Engineered automated Java pipelines processing 12M court records across 94 U.S. federal districts, achieving 99.6% classification accuracy and sub-second retrieval for Capital One.
+                            Engineered Java ETL pipelines that parsed 12M+ U.S. bankruptcy court records into structured fields (e.g., names, dates of birth) and delivered them to AWS S3, giving Capital One timely bankruptcy status on its customers.
                           </li>
                           <li>
-                            Ingested 85M+ deceased-person records into high-throughput verification databases, screening $350M+ in commercial and consumer loan applications with zero data discrepancies.
-                          </li>
-                          <li>
-                            Integrated third-party APIs with RESTful endpoints, reducing verification latency by 40% and cutting manual audit overhead by 30+ hours weekly.
+                            Built Java processing for deceased-person records harvested by a web parser, cleansing and loading them into the client database so banking clients could keep identity and risk records current.
                           </li>
                         </ul>
                       </div>
@@ -456,17 +445,17 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-300 font-medium mb-3">
-                          MS Star Computers · New Delhi, India
+                          MS Star Computers Pvt. Ltd. · New Delhi, India
                         </p>
                         <ul className="space-y-2 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc list-inside">
                           <li>
-                            Administered and maintained 350+ workstations and network infrastructure across 8 regional centers, ensuring a 99.7% first-time compatibility rate.
+                            Led development of a Flutter learning app that moved two schools (grades 1 to 12) to online classes during COVID-19, integrating Google and Zoom APIs so students and teachers joined classes in-app instead of through WhatsApp links.
                           </li>
                           <li>
-                            Moved classes online for 3 K-12 schools during COVID-19 by developing a centralized Flutter educational portal (98% adoption, 2,000+ daily student/faculty joins).
+                            Modeled student records in SQL by roll number and section and triaged enrollment and usage issues into prioritized feature fixes.
                           </li>
                           <li>
-                            Automated administrative reporting workflows using Python and VBA, saving 15+ staff hours weekly.
+                            Installed workstations and two server towers for business clients and provided ongoing help-desk support.
                           </li>
                         </ul>
                       </div>
@@ -542,7 +531,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           </a>
                         </div>
                         <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                          Engineered end-to-end Python/ETL pipeline parsing 9.7M IRS Form 990 XML records ($550B+ charitable funding) with interactive 3D WebGL globe and real-time choropleth mapping.
+                          Engineered end-to-end Python/ETL pipeline processing 9.7M IRS Form 990 XML records (2019 to 2024) into a standardized dataset for grant analysis, with an interactive map view.
                         </p>
                       </div>
 
@@ -561,7 +550,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                           </a>
                         </div>
                         <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                          Developed time-series forecasting models using Holt-Winters exponential smoothing on 26+ years of monthly FRED macroeconomic data, achieving ~2.0% holdout backtest MAPE evaluated via MAE and RMSE.
+                          Developed time-series forecasting models using Holt-Winters exponential smoothing on 10+ years of FRED retail data, at 3.4% MAPE on a 12-month holdout.
                         </p>
                       </div>
                     </div>
@@ -654,7 +643,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 font-mono-code">
-                      Pristine plain text formatted for seamless copy-pasting into Applicant Tracking Systems (ATS).
+                      Plain text you can paste into applicant tracking systems (ATS).
                     </p>
                     <button
                       onClick={handleCopyText}

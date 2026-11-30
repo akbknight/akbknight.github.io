@@ -66,7 +66,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     summary:
       "Evaluated seven regression models and two baselines on 93,638 positive grant awards. Foundation-specific historical medians beat every tested regressor on validation error, but held-out MAE ($86,013) remained too high for budget forecasting. Recommended using the tool for historical research and concentration analysis rather than automated grant prediction.",
     tradeoff:
-      "Local DuckDB enables sub-second analytical queries without server hosting costs, but executes within local client memory—limiting concurrent multi-user write workflows compared to centralized cloud warehouses.",
+      "Local DuckDB enables sub-second analytical queries without server hosting costs, but executes within local client memory, limiting concurrent multi-user write workflows compared to centralized cloud warehouses.",
     problem:
       "Public IRS Form 990 tax filings are distributed as multi-gigabyte unindexed XML archives without relational structure or geographic coordinates, making cross-foundation capital tracking prohibitively difficult for researchers and grant analysts.",
     contribution:
@@ -171,17 +171,6 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
 
 const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
-    title: "Deborah Organization Research Assistant",
-    category: "Data Pipelines & Security Audit",
-    summary:
-      "Entity resolution and public filings research assistant ingesting IRS Form 990 data to generate multi-format financial reports (PDF, Excel, HTML, JSON) without requiring paid API keys.",
-    contribution:
-      "Conducted a security audit across legacy versions, eliminating SSRF DNS-rebinding vulnerabilities and adding automated CI/CD validation.",
-    tech: ["Python", "Flask", "ReportLab", "openpyxl", "ProPublica API"],
-    github: "https://github.com/akbknight/deborah-research-assistant-audit",
-    live: "https://akbknight.github.io/deborah-research-assistant-audit/",
-  },
-  {
     title: "Master Resume Engineer",
     category: "CLI Engineering & Schema Testing",
     summary:
@@ -220,7 +209,7 @@ const ARCHIVE_PROJECTS: ArchiveProject[] = [
     summary:
       "Statistical monitoring engine applying three complementary algorithms (Rolling Z-Score, Tukey IQR Fences, Page CUSUM) across 26 years of FRED macroeconomic time series (UNRATE and CPIAUCSL, 2000–2026).",
     contribution:
-      "Implemented numerical division guardrails for zero variance and discrete zero-IQR series, automated pipeline-to-dashboard HTML synchronization, and established 31 pytest tests alongside Headless Google Chrome interactive smoke tests.",
+      "Implemented degenerate-spread fallback (MAD-from-median) and nearest-fence severity scoring in IQR detector, zero-variance guardrails, automated pipeline-to-dashboard HTML synchronization, and established 37 pytest tests alongside Headless Google Chrome interactive smoke tests.",
     tech: ["Python", "Pandas", "SciPy", "Chart.js", "FRED API", "Puppeteer"],
     github: "https://github.com/akbknight/anomaly-detection-monitor",
     live: "https://akbknight.github.io/anomaly-detection-monitor/",

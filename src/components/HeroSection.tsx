@@ -9,28 +9,28 @@ interface HeroSectionProps {
 
 const EVIDENCE = [
   {
-    metric: "+30%",
-    label: "Daily Visa Throughput",
-    org: "U.S. Department of State",
-    badge: "Ambassador Commendation",
+    metric: "1,200 to 1,500",
+    label: "Daily visa requests processed",
+    org: "U.S. Embassy New Delhi",
+    badge: "Recognized by the U.S. Ambassador",
     detail:
-      "Built seasonal demand forecasting dashboard that guided consular staffing decisions across diplomatic posts in India, supporting a 30% increase in daily visa processing.",
+      "Built a visa-demand forecasting dashboard that consular managers used to plan staff leave and redeploy staff during seasonal peaks. Daily processing rose about 25% over the next three months.",
   },
   {
-    metric: "12M Records",
-    label: "Court & Bankruptcy Data",
-    org: "Capital One (AIS Info)",
-    badge: "99.6% Accuracy",
+    metric: "12M+ records",
+    label: "U.S. bankruptcy court data",
+    org: "American InfoSource (client: Capital One)",
+    badge: "Java ETL to AWS S3",
     detail:
-      "Engineered automated Java pipelines processing public court records across 94 federal districts with sub-second retrieval for commercial loan screening.",
+      "Built Java pipelines that parsed bankruptcy court records into structured fields and delivered them to AWS S3, so Capital One had timely bankruptcy status on its customers.",
   },
   {
-    metric: "99.7%",
-    label: "Infrastructure Compatibility",
+    metric: "2 schools",
+    label: "Moved online during COVID-19",
     org: "MS Star Computers",
-    badge: "350+ Workstations",
+    badge: "Flutter app, grades 1 to 12",
     detail:
-      "Administered regional IT infrastructure across 8 regional centers with a 99.7% first-time compatibility rate, saving 15+ weekly reporting hours via Python automation.",
+      "Led development of a Flutter learning app with Google and Zoom APIs, so students and teachers joined classes in the app instead of through WhatsApp links.",
   },
 ];
 
@@ -60,7 +60,7 @@ export const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal pt-1 text-pretty">
-          Analytics engineer and Kogod STEM MBA candidate with 7+ years of software engineering background. Experienced building operational dashboards at the U.S. Department of State (Ambassador Commended) and high-throughput court-record pipelines for Capital One.
+          STEM MBA candidate at American University's Kogod School of Business. Before that, I built demand-forecasting dashboards at the U.S. Embassy in New Delhi and Java data pipelines for bankruptcy court records used by Capital One.
         </p>
       </motion.div>
 
