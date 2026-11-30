@@ -230,46 +230,59 @@ For each repository, the register records:
 
 ---
 
-### 1.8 `anomaly-detection-monitor`: Numerical Division Guards & Dataset Synchronization [RESOLVED]
-- **Intervention Category:** Algorithmic & Statistical Resolution, Numerical Division Guardrails & Dashboard Synchronization
+### 1.8 `anomaly-detection-monitor`: Pipeline Synchronization & IQR Degenerate-Spread Severity Repair [RESOLVED]
+- **Intervention Category:** Algorithmic & Statistical Resolution, Degenerate-Spread Fallback, Violated-Fence Scoring & Dashboard Synchronization
 - **Public URL:** [https://akbknight.github.io/anomaly-detection-monitor/](https://akbknight.github.io/anomaly-detection-monitor/)
-- **Repository:** `https://github.com/akbknight/anomaly-detection-monitor` (Branch: `master`, Commit: `e2f8f68`)
+- **Repository:** `https://github.com/akbknight/anomaly-detection-monitor` (Branch: `master`, Commit: `c1e4c1f`)
 - **Baseline Evidence:**
-  1. **Numerical Division Hazards & Runtime Warnings:** In `src/detectors/iqr.py`, computing outlier severity distance ($\text{dist} = \max(|x - \text{fence}|) / IQR$) on discrete, step-level, or degenerate series where $Q_1 = Q_3$ ($IQR = 0$) threw `ZeroDivisionError` and `RuntimeWarning: divide by zero encountered in scalar divide`, producing infinite scores (`inf`). In `src/detectors/zscore.py`, uniform or constant series threw `scipy.stats.zscore` precision loss warnings due to catastrophic cancellation.
-  2. **Data Desynchronization Defect:** The browser dashboard (`index.html`) hardcoded an outdated May 2026 dataset (314 months through March 2026, 7 CPI anomalies), while `detect.py` generated 321 months through October 2026 (8 CPI anomalies) into `anomaly_data.json`. The web dashboard was desynchronized from pipeline output, and KPI card period labels were hardcoded rather than dynamic.
-  3. **Absence of Browser Smoke and Parity Testing:** Zero automated browser smoke tests, DOM parity checks, or output synchronization tests existed.
+  1. **Data Desynchronization Defect:** The browser dashboard (`index.html`) previously hardcoded an outdated May 2026 dataset (314 months through March 2026, 7 CPI anomalies), while `detect.py` generated 321 months through October 2026 (8 CPI anomalies) into `anomaly_data.json`. The web dashboard was desynchronized from pipeline output, and KPI card period labels were hardcoded rather than dynamic.
+  2. **IQR Degenerate-Spread Silent Data Dropping:** In `src/detectors/iqr.py`, the previous zero-IQR guard (`if iqr <= 1e-12: return []`) conflated an entirely constant series with a zero-IQR series containing genuine deviations. For example, a series containing 19 zeros and one value of 100 has $Q_1 = Q_3 = 0.0$ ($IQR = 0.0$), but an extreme positive deviation; the detector exited early and silently dropped the outlier.
+  3. **Violated-Fence Severity Contradiction:** Severity distance was previously calculated as `dist = max(abs(val - lower), abs(val - upper)) / iqr`, which measured distance to the *opposite* (non-violated) fence rather than the violated fence, contradicting the documented nearest-fence interpretation and inflating scores.
+  4. **Windows Pytest Cleanup Failure:** In `tests/test_pipeline.py`, changing process working directory inside `tempfile.TemporaryDirectory()` caused `shutil.rmtree` on Windows to fail with `PermissionError: [WinError 32] / [WinError 5]` on test teardown.
 - **Intervention & Evidence Repairs:**
-  - **Numerical Guardrails:** Added explicit small-sample and degenerate-series guards across all detectors:
-    - `zscore.py`: Added `len(series) < 2` guard and `std <= 1e-12` guard; computed $z$-scores directly via $(x - \mu) / \sigma$ with zero-variance protection, eliminating catastrophic cancellation warnings and returning empty anomaly lists on uniform series.
-    - `iqr.py`: Added `len(series) < 4` guard and `iqr <= 1e-12` guard, eliminating `ZeroDivisionError` and infinite scores.
-    - `cusum.py`: Preserved existing `std_diff <= 1e-9` zero-variance guard.
-  - **Automated Pipeline-Dashboard Synchronization:**
+  - **Automated Pipeline-Dashboard Synchronization [RESOLVED]:**
     - Updated `src/pipeline/runner.py`'s `write_output(output, sync_html=True)` to serialize to `anomaly_data.json`, `data/artifacts/anomaly_data.json`, and automatically synchronize the inline `const DATA = { ... };` payload in `index.html` via regex replacement with callable lambda substitution (preventing `\u` regex escape corruption).
     - Added `--no-sync` flag to `src/cli/run.py` to allow skipping HTML updates when desired.
-    - Exposed `window.DATA = DATA;` on the global browser scope for headless inspection.
-    - Updated `index.html` KPI card to evaluate `sub: s0.meta.period` dynamically (`Jan 2000 – Oct 2026`), and fixed table header pluralization (`Anomalies`).
-  - **Comprehensive Test Suite (31 Pytest Tests + Headless Browser Smoke Test):**
-    - `tests/test_detectors.py`: 16 unit tests, including dedicated zero-variance and zero-IQR tests (`test_zscore_zero_variance_and_small_sample`, `test_iqr_zero_iqr_and_small_sample`).
-    - `tests/test_pipeline.py`: 10 deduplication and `write_output` tests (`test_write_output_sync_html_updates_file`, `test_write_output_no_sync_preserves_html`).
-    - `tests/test_browser_parity.py`: 5 contract and parity tests asserting exact JSON equality between `index.html`, `anomaly_data.json`, and `data/artifacts/anomaly_data.json`.
-    - `tests/test_browser_smoke.cjs`: Headless Google Chrome browser smoke test verifying 0 console/runtime errors, `window.DATA` bindings (UNRATE: 321 mos / 4 anomalies, CPI: 321 mos / 8 anomalies), 5 KPI cards (12 anomalies, 4 high), Chart.js canvas rendering, initial UNRATE table (4 rows), interactive series switch to CPI (#btn-1, 8 rows), and light/dark theme toggle.
+    - Exposed `window.DATA = DATA;` on global browser scope for headless testing.
+    - Updated `index.html` KPI cards to evaluate `sub: s0.meta.period` dynamically (`Jan 2000 – Oct 2026`).
+  - **IQR Degenerate-Spread Policy [RESOLVED]:**
+    - Distinguished entirely constant series (`val_max - val_min <= 1e-12`) from zero-IQR series containing deviations. Entirely constant series have zero dispersion and zero deviations, returning an empty anomaly list (`[]`).
+    - Implemented degenerate-spread fallback: when $IQR \le 1e-12$ but range $> 1e-12$ (e.g. 19 zeros and one 100), the detector falls back to the Mean Absolute Deviation from the median ($\text{MAD}_{\text{mean}} = \frac{1}{n} \sum |x_i - \text{median}|$), or sample standard deviation ($\sigma$) if $\text{MAD}_{\text{mean}} \le 1e-12$. This guarantees a strictly positive, finite scale estimator to construct effective fences and finite scores without silent data loss.
+    - Labeled fallback detections in description: `" (zero-IQR fallback to MAD)"`.
+  - **Nearest Violated-Fence Severity Scoring [RESOLVED]:**
+    - Replaced opposite-fence formula with violated fence excess:
+      - If $val > upper$: $\text{excess} = val - upper$, $\text{direction} = \text{"above"}$.
+      - If $val < lower$: $\text{excess} = lower - val$, $\text{direction} = \text{"below"}$.
+      - $\text{score} = \text{excess} / \text{scale}$ (where $\text{scale} = IQR$ or fallback MAD).
+    - Severity classification: low ($\text{score} \le 1.5$), medium ($1.5 < \text{score} \le 3.0$), high ($\text{score} > 3.0$).
+  - **Robust Input Sanitization:** Missing values (`NaN`, `None`) and non-finite values (`inf`, `-inf`) are sanitized before quantile estimation; series with $n < 4$ return `[]` due to insufficient quantiles.
+  - **Windows Pytest Cleanup Fix [RESOLVED]:** Stored `orig_cwd = os.getcwd()` and restored `os.chdir(orig_cwd)` before `TemporaryDirectory` exits, completely eliminating `WinError 32` / `WinError 5` file locking errors.
+  - **Comprehensive Automated Test Suite (37 Pytest Tests + Headless Browser Smoke Test):**
+    - `tests/test_detectors.py` (22 tests): Added 6 dedicated edge-case tests verifying entirely constant data, mostly constant data with spikes (19 zeros and 1 100), mostly constant data with dips (19 values of 50.0 and one -100.0), repeated discrete values, small samples ($n < 4$), non-finite inputs (`NaN`, `None`, `inf`, `-inf`), and nearest violated fence severity parity against opposite fence.
+    - `tests/test_pipeline.py` (10 tests): deduplication and write-output synchronization tests with clean cwd restoration.
+    - `tests/test_browser_parity.py` (5 tests): asserts exact JSON equality across root, artifacts, and inline HTML.
+    - `tests/test_browser_smoke.cjs`: Headless Google Chrome browser smoke test verifying 0 console/runtime errors, `window.DATA` bindings (UNRATE: 321 mos / 4 anomalies, CPI: 321 mos / 8 anomalies), 5 KPI cards (12 total anomalies, 3 high severity: 2 UNRATE · 1 CPI), Chart.js canvas rendering, initial UNRATE table (4 rows), interactive series switch to CPI (#btn-1, 8 rows), and light/dark theme toggle.
+  - **Propagated Artifacts & Dashboard Counts:**
+    - With nearest violated fence scoring on UNRATE, 2020-06-01 drops from `high` to `low`, reducing high-severity anomalies from 4 to 3 (2 UNRATE: 2020-04-01, 2020-05-01; 1 CPI: 2008-07-01).
+    - Total unique anomalies across both series remain 12 (4 UNRATE, 8 CPI).
   - **Visual Evidence:** Saved full desktop viewport screenshot to `live_after_evidence/anomaly_detection_monitor_desktop.png`.
 - **Acceptance Test:**
   ```bash
-  pytest tests/ -v                      # 31 unit, edge-case, and parity tests (100% PASS in 4.87s)
+  pytest tests/ -v                      # 37 unit, edge-case, and parity tests (100% PASS in 4.72s)
   node tests/test_browser_smoke.cjs     # Headless Google Chrome browser smoke test (0 defects, 0 errors)
   python detect.py                      # Full FRED ingestion, detection & HTML sync (321 months, 12 anomalies)
   ```
 - **Result:**
-  - **Pytest Suite:** **31/31 tests passed (100% PASS)** in 4.87s.
+  - **Pytest Suite:** **37/37 tests passed (100% PASS)** in 4.72s with zero warnings and zero cleanup errors.
   - **Headless Chrome Browser Smoke Test:** **100% PASS (0 page errors, 0 console errors)**.
-  - **Synchronization:** Verified identical data between `anomaly_data.json` and `index.html` (321 months, 12 anomalies: 4 UNRATE, 8 CPI; 4 high severity).
+  - **Synchronization:** Verified identical data between `anomaly_data.json` and `index.html` (321 months, 12 anomalies: 4 UNRATE, 8 CPI; 3 high severity: 2 UNRATE, 1 CPI).
   - **Live Verification Screenshot:** Saved to `live_after_evidence/anomaly_detection_monitor_desktop.png`.
-  - **Git Remote Synchronization:** Committed and pushed to `origin/master` at `e2f8f68`.
+  - **Git Remote Synchronization:** Committed and pushed to `origin/master` at `c1e4c1f`.
 - **Retained Analytical Boundaries:**
   1. **Univariate Heuristics Only:** Detection is conducted independently on each univariate series (Rolling Z-Score, Tukey IQR fences, Page CUSUM on first differences). It does not model cross-series macroeconomic covariance or joint structural breaks (e.g. via Mahalanobis distance, VAR residuals, PCA reconstruction, or multivariate Isolation Forest).
-  2. **Fixed Deterministic Thresholding:** Thresholds ($2.5\sigma$ Z-score, $2.0 \times IQR$, $h=4\sigma$ CUSUM) are static heuristics. They do not dynamically adapt to non-stationary volatility regimes or seasonal decomposition (STL).
-  3. **Descriptive Anomaly Filtering:** Flagged anomalies represent historical statistical outliers and level shifts. They do not isolate causal policy shocks or constitute forward-looking probabilistic recession forecasts.
+  2. **Fixed Deterministic Thresholding:** Thresholds ($2.5\sigma$ Z-score, $2.0 \times \text{scale}$ IQR, $h=4\sigma$ CUSUM) are static screening heuristics. They do not dynamically adapt to non-stationary volatility regimes or seasonal decomposition (STL).
+  3. **Descriptive Anomaly Filtering:** Flagged anomalies represent historical statistical outliers and level shifts. They do not isolate causal policy shocks, distinguish exogenous supply shocks from demand shifts, or constitute forward-looking probabilistic recession forecasts.
+  4. **Scope of Resolution:** Resolving detector division bugs, degenerate spread fallbacks, and synchronization does not declare the entire repository resolved of general time-series econometric boundaries.
 
 ---
 
@@ -363,7 +376,7 @@ The following applications have undergone architectural review, and their core a
 | **`ai-strategic-briefing`** | Python / Stats / Web | **Algorithmic Resolution** | Background GPU loop + failing Z-score test | Removed loop, fixed small-sample Z threshold | 43/43 pytest PASS | `196e763` | **Live & Deployed** (Pages) |
 | **`data-pipeline-validator`** | Python / Stats / Web | **Algorithmic & Statistical Resolution (Drift Screening & Gate Isolation)** | Static in-memory validation only; blind to distributional drift | Dual-engine architecture + Two-Sample KS test + Continuous/Categorical PSI + Downstream Gate isolation + verified SciPy fallback & explicit insufficient data handling | 54/54 pytest PASS; Browser Smoke PASS (0 defects) | `f3ebf8a` | **Live & Deployed** (Pages) |
 | **`supply-chain-planner`** | JavaScript / Heuristics | **Algorithmic Resolution (Reorder Arithmetic & Dynamic Scenario KPI)** | Code duplication between index.html and src/js; 4/8 categories with R < d*L; frozen static reorder KPI; 0 tests | Single shared module architecture + revised synthetic baseline ROPs (legacy preserved) + dynamic scenario ROP & consistent KPI + 19 automated tests | 19/19 tests PASS; Browser Smoke PASS (0 defects) | `93ccbd2` | **Live & Deployed** (Pages) |
-| **`anomaly-detection-monitor`** | Python / Stats / Web | **Algorithmic & Statistical Resolution (Numerical Guards & Dashboard Sync)** | Zero-variance catastrophic warnings; Zero-IQR division by zero; desynchronized HTML (314 vs 321 mos); 0 tests | Zero-variance/zero-IQR guardrails + write_output automatic HTML synchronization + 31 unit/parity tests + Headless Chrome smoke test | 31/31 pytest PASS; Browser Smoke PASS (0 defects) | `e2f8f68` | **Live & Deployed** (Pages) |
+| **`anomaly-detection-monitor`** | Python / Stats / Web | **Algorithmic & Statistical Resolution (Pipeline Sync & IQR Degenerate-Spread Repair)** | Zero-variance catastrophic warnings; Zero-IQR division by zero & silent outlier dropping; opposite-fence severity scoring; desynchronized HTML (314 vs 321 mos); Windows pytest temp cleanup error | Pipeline-to-dashboard write_output auto-sync + IQR degenerate-spread MAD fallback + nearest violated fence excess scoring + Windows cwd restore + 37 unit/parity tests + Headless Chrome smoke test | 37/37 pytest PASS; Browser Smoke PASS (0 defects) | `c1e4c1f` | **Live & Deployed** (Pages) |
 | **`crisis-to-care`** | React / Vite | **Algorithmic & Build** | Broken `package-lock.json` build failure | Resolved lockfile dependencies, verified build | Build Clean (6.13s) | `2e47b8e` | **Deployment-Blocked** (Actions Billing Lock) |
 | **`Vitara`** | HTML5 / Supabase | **Retained Analytical Boundary** | Unaudited nested repository structure | Reviewed & retained; client-side prototype with mock biometrics; wearable sensor streaming is a scoped external dependency | Structure Verified | `eb39ee7` | **Live & Retained** |
 | **`akbknight.github.io`** | Next.js 16 / TypeScript | **Platform Synchronization** | Divergent Hairline focus, unmeasured claims | Direction B editorial + verified empirical findings synchronized across all projects | Static Build PASS | `ab0ebfd` / `11dec09` | **Live & Deployed** (gh-pages) |
