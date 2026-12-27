@@ -20,6 +20,7 @@ Akshay asked for a new design every Sunday (December 26, 2026). It goes live wit
 - Before it goes on the list, look for the signs of a page nobody designed: three equal cards in a row, a badge above the headline, an icon in a colored circle, everything centered, everything with the same rounded corners, a gradient behind big text, a "Get started" button that leads nowhere. If you find two, change the layout.
 - Check the small states too: keyboard focus you can see, text contrast, an empty search, a slow connection, reduced motion.
 - For movement, plain CSS first. If a design needs more, GSAP, Motion and anime.js came up in Akshay's saved reels: read the license, and keep a copy in the site instead of loading it from somebody else's server.
+- Fonts too: add the new one to `tools/get_fonts.py`, run it, and link `fonts/fonts.css`. On December 27 Google's font server stalled, and the page and the checks waited for it.
 - Look at it yourself at 1366, 820 and 390 px before it goes on the list. `python tools/look.py <folder> preview/NN-name/index.html` finds the mechanical problems, not the ugly ones.
 - Never on the site: phone number, street address, sponsorship, anything in `private-words.txt`. That goes for the resume PDF too: `site/assets/Akshay_Resume.pdf` is the base resume without the phone number.
 - Say who an idea came from in `thanks`.

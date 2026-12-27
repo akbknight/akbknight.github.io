@@ -57,6 +57,9 @@ def check(page, c, private):
             path = unquote(link.split("#")[0].split("?")[0])
             spot = ROOT / "site" / path.lstrip("/") if link.startswith("/") else page.parent / path
             if not (spot / "index.html" if spot.is_dir() else spot).exists(): yield f"file not found: {link}"
+    for e in full.select("link[rel=stylesheet], link[rel=preconnect], link[rel=preload], script[src], img[src], iframe, video[src], source[src]"):
+        link = e.get("href") or e.get("src") or ""
+        if link.startswith(("http:", "https:", "//")): yield f"waits for somebody else's server: {link[:80]}"
     yield from (f"picture without a description: {i.get('src')}" for i in soup("img") if not i.get("alt"))
     if len(soup("h1")) != 1: yield "needs exactly one h1"
     if not full.title or not full.select_one("meta[name=description]") or not full.select_one("meta[name=viewport]"): yield "title, description or viewport is missing"
