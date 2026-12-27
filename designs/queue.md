@@ -16,6 +16,10 @@ Akshay asked for a new design every Sunday (December 26, 2026). It goes live wit
 - Things a visitor can play with. The pay lookup stays on every design.
 - Plain words, short sentences, no em dashes, sentence case. No purple gradients, no cards with a colored edge, no cream page with a serif, no spaced capital labels.
 - The page must work from 360 px wide, in day and night colors (`?sky=day`, `?sky=night`), with 44 px buttons and no text under 13 px.
+- Every list has to work with any number of items. A new project goes on the site almost every day, so try the design with three projects more than there are now.
+- Before it goes on the list, look for the signs of a page nobody designed: three equal cards in a row, a badge above the headline, an icon in a colored circle, everything centered, everything with the same rounded corners, a gradient behind big text, a "Get started" button that leads nowhere. If you find two, change the layout.
+- Check the small states too: keyboard focus you can see, text contrast, an empty search, a slow connection, reduced motion.
+- For movement, plain CSS first. If a design needs more, GSAP, Motion and anime.js came up in Akshay's saved reels: read the license, and keep a copy in the site instead of loading it from somebody else's server.
 - Look at it yourself at 1366, 820 and 390 px before it goes on the list. `python tools/look.py <folder> preview/NN-name/index.html` finds the mechanical problems, not the ugly ones.
 - Never on the site: phone number, street address, sponsorship, anything in `private-words.txt`. That goes for the resume PDF too: `site/assets/Akshay_Resume.pdf` is the base resume without the phone number.
 - Say who an idea came from in `thanks`.
