@@ -193,7 +193,7 @@
   </div>
   <div class="fine">
     <p>{% for name, href in c.links if name != "Email" %}<a href="{{ href | at }}">{{ name }}</a> {% endfor %}<a href="https://github.com/akbknight/akbknight.github.io">Code for this site</a></p>
-    <p>Design {{ design.number }}, {{ design.live | day }}. A new one goes up most Sundays.{% for d in past %}{% if loop.first %} Before this:{% endif %} <a href="{{ ('past/' ~ d.folder ~ '/') | at }}">{{ d.name }}</a>{% endfor %} {{ design.thanks | safe }}</p>
+    <p>Design {{ design.number }}, {{ design.live | day }}. A new one goes up most Sundays.{% for d in past %}{% if loop.first %} {{ "Other designs:" if past_page else "Before this:" }}{% endif %} <a href="{{ where[d.folder] | at }}">{{ d.name }}</a>{% if loop.last %}.{% else %},{% endif %}{% endfor %} {{ design.thanks | safe }}</p>
   </div>
 </footer>
 

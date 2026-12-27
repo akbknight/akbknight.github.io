@@ -2,7 +2,7 @@
 
 My site, at [akbknight.github.io](https://akbknight.github.io). It's plain HTML, CSS and JavaScript, with no framework and nothing to install in the browser.
 
-![The front page: a map of the U.S. in small tiles, with towers where employers file the most](site/brand/banner-day.png)
+![The top of the front page](site/brand/banner-day.png)
 
 - `content.json` holds every fact on the site: jobs, projects, the log of finished work.
 - `designs/` holds one folder per design. A design is a page template and a stylesheet. It has no facts of its own.
@@ -56,6 +56,7 @@ Check it before it goes live:
 python -m pytest tools
 python tools/check_site.py          every fact is there, every link and picture exists
 python tools/look.py pictures       opens it in a browser at five sizes, day and night
+python tools/go_live.py --next      Sundays: the three checks, then the next design goes up
 ```
 
 All the counting is in [`tools/pay.sql`](tools/pay.sql).

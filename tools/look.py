@@ -21,14 +21,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZES = {"phone": (390, 844), "small-phone": (360, 740), "tablet": (820, 1100), "laptop": (1366, 768), "wide": (1920, 1080)}
 
 OVERLAPS = """() => {
-  const boxes = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const pen = document.createElement('canvas').getContext('2d'), boxes = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const node = walk.currentNode, el = node.parentElement;
-    if (!node.textContent.trim() || el.closest('script,style,[hidden],[aria-hidden=true]')) continue;
+    if (!node.textContent.trim() || el.closest('script,style,[hidden],[aria-hidden=true],[data-moves]')) continue;
     const css = getComputedStyle(el);
     if (css.visibility === 'hidden' || css.opacity === '0') continue;
+    pen.font = css.font; const ink = pen.measureText(node.textContent); // the letters themselves, not the tall box around them
+    const over = Math.max(3, ink.fontBoundingBoxAscent - ink.actualBoundingBoxAscent), under = Math.max(3, ink.fontBoundingBoxDescent - ink.actualBoundingBoxDescent);
     const range = document.createRange(); range.selectNodeContents(node);
-    for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push([r.left, r.top + 3, r.right, r.bottom - 3, node.textContent.trim().slice(0, 30), node]);
+    for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push([r.left, r.top + over, r.right, r.bottom - under, node.textContent.trim().slice(0, 30), node]);
   }
   const bad = [];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
@@ -90,7 +92,7 @@ async def look(browser, url, out):
 
 async def brand(browser, url):
     """Pictures of the current design for link previews and for the GitHub profile."""
-    hide = "nav, .top, .links, #finder, .legend, #spot { display: none !important } .band { padding-bottom: 38px !important }"
+    hide = "nav, .top, .links, #finder, .legend, #spot, #pause { display: none !important } .band { padding-bottom: 38px !important }"
     fill = "const sea = document.querySelector('.sea'); if (sea) sea.style.height = innerHeight - sea.getBoundingClientRect().top + 'px'"
     for name, w, h, sky, scale in (("card", 1200, 630, "day", 1), ("banner-day", 1280, 640, "day", 1.5), ("banner-night", 1280, 640, "night", 1.5)):
         page = await browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale, reduced_motion="reduce")

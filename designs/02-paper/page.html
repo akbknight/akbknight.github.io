@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.title }}</title>
+<meta name="description" content="{{ c.description }}">
+{% if past_page %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="https://akbknight.github.io/">
+<meta property="og:title" content="{{ c.title }}">
+<meta property="og:description" content="{{ c.description }}">
+<meta property="og:image" content="https://akbknight.github.io/brand/card.png">
+<meta property="og:url" content="https://akbknight.github.io/">
+<link rel="icon" href="{{ 'brand/favicon.svg' | at }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// The night edition comes out while the sun is down in Washington
+(() => {
+  const d = new Date(), day = (d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, lean = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365);
+  const half = Math.acos(-Math.tan(.679) * Math.tan(lean)) * 12 / Math.PI, hour = d.getUTCHours() + d.getUTCMinutes() / 60;
+  const asked = location.search.match(/[?&]sky=(day|night)/);
+  document.documentElement.dataset.sky = asked ? asked[1] : Math.abs((hour - 17.14 + 36) % 24 - 12) > half ? "night" : "day";
+})();
+</script>
+{% for f in ("pay-data.js", "map-data.js", "map.js", "pay.js", "extras.js") %}<script src="{{ f | at }}" defer></script>
+{% endfor %}<script src="page.js" defer></script>
+</head>
+<body>
+
+<header class="band">
+  <div class="top wrap">
+    <p><b id="today">{{ design.live | day }}</b> <span class="now"><span id="clock"></span> in Washington<span id="air"></span></span></p>
+    <nav aria-label="On this page">
+      <a href="#projects">Projects</a>
+      <a href="#pay">Pay</a>
+      <a href="#work">Work</a>
+      <a href="#lately">Lately</a>
+      <a href="#outside">Photos</a>
+    </nav>
+    <button id="sky" type="button">Switch to night</button>
+  </div>
+  <h1 class="wrap">{{ c.name }}</h1>
+</header>
+
+<div class="tape">
+  <div class="run" data-moves><ul id="tape" aria-label="Middle offers for common job titles"></ul></div>
+  <button id="pause" type="button">Pause</button>
+</div>
+
+<main>
+
+<section id="front" class="wrap" aria-label="Front page">
+  <figure>
+    <canvas id="photo" role="img" data-src="{{ 'photos/dawn-small.jpg' | at }}" aria-label="The Washington Monument and its reflection at dawn, under a sky crossed by contrails, printed in blue and black dots"></canvas>
+    <figcaption>Washington at dawn. I took this one. Move across it to see the color, or <a href="{{ 'photos/dawn.jpg' | at }}">open the photo</a>.</figcaption>
+  </figure>
+  <div>
+    <h2 class="splash">Analyst can start {{ c.start | day | replace(' ', '\u00a0') }}</h2>
+    <p class="lead">{{ c.lead }}</p>
+    <p class="links">{% for name, href in c.links %}<a href="{{ href | at }}">{{ name }}</a> {% endfor %}</p>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <header><h2>Projects</h2><p>{{ c.projects_intro }}</p></header>
+  <div class="stories">
+  {% for p in c.projects %}
+  <article>
+    <div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text | safe }}</p>
+      <p class="links">{% for name, href in p.links %}<a href="{{ href | at }}">{{ name }}</a> {% endfor %}</p>
+    </div>
+    <table class="bars">
+      <caption>{{ p.caption }}</caption>
+      <tbody>{% for b in p.bars %}<tr{% if b.mine %} class="mine"{% endif %}><th scope="row">{{ b.label }}</th><td>{{ b.value }}</td><td><i style="width:{{ b.width }}%"></i></td></tr>{% endfor %}</tbody>
+    </table>
+  </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="pay" class="sheet">
+  <div class="wrap">
+    <header><h2>What a job pays</h2><p>{{ c.pay_intro }}</p></header>
+    <div class="ask">
+      <form id="finder" role="search" autocomplete="off">
+        <label for="title">Look up a job title</label>
+        <div class="field">
+          <input id="title" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" spellcheck="false" placeholder="Type a job title">
+          <ul id="matches" role="listbox" aria-label="Matching job titles" hidden></ul>
+        </div>
+        <p class="try">Try
+          <button type="button">data analyst</button>
+          <button type="button">data engineer</button>
+          <button type="button">supply chain analyst</button>
+          <button type="button">assistant professor</button>
+          <button type="button">all jobs</button>
+          or <button type="button" id="any">pick one for me</button>
+        </p>
+      </form>
+      <div id="result" aria-live="polite">
+        <p class="answer"></p>
+        <p class="more"></p>
+      </div>
+    </div>
+    <figure>
+      <div id="plot" role="img" aria-label=""></div>
+      <div id="axis" aria-hidden="true"></div>
+      <figcaption>Each dot is 1 in 100 filings. The blue dots are the middle half. <span id="scale"></span></figcaption>
+    </figure>
+    <div class="tables">
+      <table>
+        <caption>Where the jobs are</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Filings</th><th scope="col">Middle offer</th></tr></thead>
+        <tbody id="places"></tbody>
+      </table>
+      <table>
+        <caption>Who filed the most</caption>
+        <thead><tr><th scope="col">Employer, as filed</th><th scope="col">Filings</th><th scope="col">Middle offer</th></tr></thead>
+        <tbody id="employers"></tbody>
+      </table>
+      <div class="about">
+        <p>{{ c.source | safe }}</p>
+        <p>On the <a href="{{ where['01-map'] | at }}">map of these filings</a>: {{ c.map_note }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <header><h2>Puzzle: which one pays more?</h2><p aria-live="polite">Middle offers from the same filings. Click the one you think is higher.</p></header>
+    <div class="pair"><button type="button"></button><button type="button"></button></div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <header><h2>Where I've worked</h2></header>
+  <div class="columns">
+    {% for j in c.jobs %}
+    <article>
+      <h3>{{ j.place }}</h3>
+      <p class="when">{{ j.role }}<br>{{ j.when }}</p>
+      <ul>{% for line in j.did %}<li>{{ line }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+    <article>
+      <h3>School</h3>
+      <ul>{% for line in c.school %}<li>{{ line }}</li>{% endfor %}</ul>
+    </article>
+  </div>
+</section>
+
+<section id="lately" class="sheet">
+  <div class="wrap">
+    <header><h2>Lately, in brief</h2></header>
+    <ol>
+      {% for e in c.log %}
+      <li><h3><a href="{{ e.link | at }}">{{ e.title }}</a></h3><p><time datetime="{{ e.date }}">{{ e.date | day }}</time> {{ e.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="outside" class="wrap">
+  <header><h2>Outside work</h2><p>{{ c.outside | safe }}</p></header>
+  <div class="photos">
+    {% for f in c.photos %}<figure style="flex-grow:{{ (f.w / f.h) | round(3) }}"><img src="{{ f.file | at }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" alt="{{ f.alt }}"><figcaption>{{ f.name }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="draw" class="wrap">
+  <header><h2>The cartoon is yours</h2></header>
+  <canvas id="pad" role="img" aria-label="Drawing pad"></canvas>
+  <div>
+  <p>Draw it with your finger or the mouse. The drawing travels inside the link, so nothing is saved here.</p>
+  <p class="links"><a id="send" href="mailto:{{ c.email }}" data-to="{{ c.email }}">Email it to me</a> <button id="wipe" type="button">Wipe it</button> <span id="padnote" aria-live="polite"></span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="big"><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+    <p id="days" data-start="{{ c.start }}">I can start on May 10, 2027</p>
+    <p class="links">{% for name, href in c.links if name != "Email" %}<a href="{{ href | at }}">{{ name }}</a> {% endfor %}<a href="https://github.com/akbknight/akbknight.github.io">Code for this site</a></p>
+    <p class="fine">Design {{ design.number }}, {{ design.live | day }}. A new one goes up most Sundays.{% for d in past %}{% if loop.first %} {{ "Other designs:" if past_page else "Before this:" }}{% endif %} <a href="{{ where[d.folder] | at }}">{{ d.name }}</a>{% if loop.last %}.{% else %},{% endif %}{% endfor %} {{ design.thanks | safe }}</p>
+  </div>
+</footer>
+
+</body>
+</html>

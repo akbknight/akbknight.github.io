@@ -243,7 +243,7 @@
   }
  ],
  "email": "ak8335a@american.edu",
- "pay_intro": "Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles behind the box on the map.",
+ "pay_intro": "Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles in the lookup.",
  "map_note": "Each tile is 80 kilometers across. I placed a filing by the ZIP code of the workplace, or by its county when the Census Bureau has no area for that ZIP. The 793 filings in Alaska, Hawaii and the island territories count in the numbers but aren't on the map.",
  "projects_intro": "In two of these, a simple answer did as well as my model or better. I left that in."
 }
