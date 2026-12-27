@@ -17,7 +17,7 @@ Akshay asked for a new design every Sunday (December 26, 2026). It goes live wit
 - Plain words, short sentences, no em dashes, sentence case. No purple gradients, no cards with a colored edge, no cream page with a serif, no spaced capital labels.
 - The page must work from 360 px wide, in day and night colors (`?sky=day`, `?sky=night`), with 44 px buttons and no text under 13 px.
 - Look at it yourself at 1366, 820 and 390 px before it goes on the list. `python tools/look.py <folder> preview/NN-name/index.html` finds the mechanical problems, not the ugly ones.
-- Never on the site: phone number, street address, sponsorship, anything in `private-words.txt`.
+- Never on the site: phone number, street address, sponsorship, anything in `private-words.txt`. That goes for the resume PDF too: `site/assets/Akshay_Resume.pdf` is the base resume without the phone number.
 - Say who an idea came from in `thanks`.
 
 ## What the shared scripts look for
