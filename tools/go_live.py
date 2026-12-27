@@ -55,8 +55,9 @@ def main():
             waiting[0]["live"] = a.today
             words = f"New front page: {waiting[0]['name']}"
             PLAN.write_text("[\n" + ",\n".join(" " + json.dumps(d, ensure_ascii=False) for d in designs) + "\n]\n", encoding="utf-8", newline="\n")
+    drafts = [d["folder"] for d in designs if (ROOT / "preview" / d["folder"]).is_dir()]  # they need the newest facts too
     with tempfile.TemporaryDirectory() as pictures:
-        good = tool("build_site.py") and tool("check_site.py") and tool("look.py", pictures)
+        good = tool("build_site.py") and all(tool("build_site.py", d) for d in drafts) and tool("check_site.py") and tool("look.py", pictures)
     if not good:
         PLAN.write_text(before, encoding="utf-8", newline="\n")
         tool("build_site.py")

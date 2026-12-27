@@ -62,13 +62,16 @@ section > header p, section > .wrap > header p { padding-top: 4px; max-width: 40
 #projects, #work, #outside, #draw { padding-bottom: clamp(44px, 5vw, 72px); }
 .sheet > .wrap { padding-block: 34px clamp(44px, 5vw, 72px); }
 
-.stories { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 26px; border-top: 1px solid var(--rule); }
-.stories article { padding: 22px 28px 0 0; }
+/* One lead story, then the rest in twos or threes. The rule left of each row's first story falls outside and is clipped. */
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 26px; border-top: 1px solid var(--rule); overflow: clip; overflow-clip-margin: 6px; }
+.stories.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stories article { position: relative; padding: 22px 0 30px; }
+.stories article:not(:first-child)::before { content: ""; position: absolute; left: -14px; top: 0; bottom: 0; border-left: 1px solid var(--rule); }
 .stories article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; padding: 22px 0 30px; border-bottom: 1px solid var(--rule); }
 .stories article:first-child h3 { font-size: clamp(50px, 6.2vw, 96px); line-height: .84; letter-spacing: -.01em; }
 .stories article:first-child p { font-size: 20px; }
-.stories article:last-child { padding: 22px 0 0 28px; border-left: 1px solid var(--rule); }
 .stories h3 { font-size: clamp(38px, 3.9vw, 58px); line-height: .88; }
+.stories.three article:not(:first-child) h3 { font-size: clamp(38px, 3.3vw, 52px); }
 .stories p { margin-top: 12px; max-width: 34em; }
 .stories .links { margin-top: 2px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -168,6 +171,7 @@ footer .wrap { padding-block: 34px 40px; }
   #front { gap: 20px; } #front > div { padding-left: 0; border-left: 0; }
   #photo { height: 56vw; }
   .stories article:first-child .bars { margin-top: 18px; }
+  .stories.three { grid-template-columns: minmax(0, 1fr); } .stories.three article:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .tables { grid-template-columns: 1fr 1.3fr; } .tables > :nth-child(2) { width: 100%; } .about { grid-column: 1 / -1; }
   .columns { grid-template-columns: 1fr 1fr 1fr; } .columns article:first-child { grid-column: 1 / -1; padding: 18px 0 22px; border-bottom: 1px solid var(--rule); }
   .columns article:nth-child(2) { padding-left: 0; border-left: 0; }
@@ -181,8 +185,8 @@ footer .wrap { padding-block: 34px 40px; }
   .big { font-size: calc((100vw - 36px) / 7.9); } .links { gap: 0 17px; }
   #draw { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 0; }
   #photo { height: 74vw; } .lead { font-size: 19px; }
-  .stories, .tables, .columns { grid-template-columns: minmax(0, 1fr); }
-  .stories article, .stories article:last-child { padding: 20px 0 24px; border-left: 0; } .stories article:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  .stories, .stories.three, .tables, .columns { grid-template-columns: minmax(0, 1fr); }
+  .stories article { padding: 20px 0 24px; } .stories article:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .tables > :nth-child(1) { width: 100%; } #plot { height: 150px; }
   .columns article, .columns article:last-child { padding: 18px 0 20px; border-left: 0; border-top: 1px solid var(--rule); } .columns article:first-child { border: 0; } .columns article:nth-child(2) { border-top: 0; }
   .columns article:first-child ul, #lately ol { columns: 1; }

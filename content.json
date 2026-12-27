@@ -170,6 +170,41 @@
      "mine": false
     }
    ]
+  },
+  {
+   "title": "Eight rooms did the work of 20",
+   "text": "I gave a program 180 made-up meeting requests and 20 rooms for one day. It placed 66. Rooms weren't what stopped the rest: 102 had invited someone without clearance, and 12 needed people who were never free together. With eight rooms it places just as many.",
+   "links": [
+    [
+     "Try your own rules",
+     "https://akbknight.github.io/scheduling-optimizer/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/scheduling-optimizer"
+    ]
+   ],
+   "caption": "Meetings placed that day, by rooms open.",
+   "bars": [
+    {
+     "label": "4 rooms",
+     "width": 66.7,
+     "value": "44",
+     "mine": false
+    },
+    {
+     "label": "8 rooms",
+     "width": 100.0,
+     "value": "66",
+     "mine": true
+    },
+    {
+     "label": "20 rooms",
+     "width": 100.0,
+     "value": "66",
+     "mine": false
+    }
+   ]
   }
  ],
  "photos": [
@@ -205,6 +240,18 @@
  "outside": "I take a lot of photos around Washington and put them on <a href=\"https://www.pexels.com/@akbknight/\">Pexels</a>, free to use. I also wrote a novella, <a href=\"https://www.amazon.com/dp/B0FCMZW2N1\">Dawn's Hunger</a>.",
  "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
  "log": [
+  {
+   "date": "2026-12-27",
+   "title": "Rebuilt the meeting scheduler",
+   "text": "Change the rooms, the order or the clearance rule and the day redraws. It also says why each meeting didn't fit.",
+   "link": "https://akbknight.github.io/scheduling-optimizer/"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "A report that tests its own forecast",
+   "text": "It turns a CSV into one page. On U.S. retail sales its forecast was off by 1.58%, against 2.16% for the best simple guess.",
+   "link": "https://akbknight.github.io/ai-strategic-briefing/"
+  },
   {
    "date": "2026-12-26",
    "title": "Put the filings on a map",
