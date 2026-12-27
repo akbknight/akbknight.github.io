@@ -1,143 +1,205 @@
-/* The colors come from the photo at the top: evening-blue sky, orange horizon, black trees. */
+/* Design 1. A printed park map: black band, blue water, green land. Night has its own colors, set by the sun in Washington. */
 :root {
   color-scheme: light;
-  --ink: #15181d;
-  --soft: #4b5563;
-  --line: #d5dae1;
-  --sky: #5d6e83;
-  --dawn: #cf6a1c;
+  --band: #0c0f12; --page: #fff; --ink: #14181b; --soft: #4a545c; --line: #cfd6cf;
+  --accent: #b0421a; --mid: #dd6a26; --dot: #a9bb9f; --bar: #5f7d4e;
+  --water: #92c5da; --slab: #7d9a69; --shadow: rgb(38 58 34 / .2); --label: #fff;
+  --land-0: #cddcaf; --land-1: #bfd19c; --land-2: #dae5c2; --land-3: #b1c78c; --land-4: #c6d8b8;
+  --pay-0: #f7cf80; --pay-1: #f0a04b; --pay-2: #dd6a26; --pay-3: #ae3a1c; --pay-4: #6f1d1a;
+}
+[data-sky="night"] {
+  color-scheme: dark;
+  --band: #04070a; --page: #17212a; --ink: #f0f2f1; --soft: #aab5bc; --line: #2d3943;
+  --accent: #f4a654; --mid: #ee8f3c; --dot: #51656a; --bar: #86a79a;
+  --water: #16293a; --slab: #14211e; --shadow: rgb(0 0 0 / .32); --label: #0d141a;
+  --land-0: #2c433b; --land-1: #263b34; --land-2: #344d43; --land-3: #21342e; --land-4: #2f473c;
+  --pay-0: #8d4c2c; --pay-1: #bd6630; --pay-2: #e08a39; --pay-3: #f5b557; --pay-4: #ffe59a;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 0; }
-body {
-  margin: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 18px/1.55 "Public Sans", "Segoe UI", system-ui, sans-serif;
-  overflow-x: clip;
-}
-
-.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
-h1, h2, h3, p, ul, figure { margin: 0; }
-h1, h2 { font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
-h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.04; }
-h3 { font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+html { scroll-behavior: smooth; background: var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.55 "Public Sans", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, #caption b, .big, #finder label { font-family: "National Park", "Public Sans", sans-serif; font-weight: 800; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; }
+h3 { font-size: 23px; line-height: 1.2; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--dawn); outline-offset: 3px; }
-.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.links a { font-weight: 600; padding: 8px 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mid); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+.links a, .links button { padding: 9px 0; font-weight: 600; }
 
-/* Top photo. The words sit in the sky, above the tip of the monument. */
-.hero { position: relative; height: clamp(830px, 75vw, 1000px); background: var(--sky); color: #fff; overflow: clip; }
-.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 3% 30%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(18 26 38 / .5), rgb(18 26 38 / .34) 30%, transparent 50%); }
-.hero .wrap, .credit { position: relative; z-index: 1; }
-nav { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 20px 0 clamp(20px, 4vw, 52px); }
-nav a { padding: 10px 0; text-decoration: none; font-weight: 600; }
-nav a:hover { text-decoration: underline; }
-h1 { font-size: clamp(50px, 11.5vw, 128px); line-height: .94; margin-left: -.04em; }
-.lead { max-width: 35em; margin: clamp(16px, 2vw, 24px) 0 10px; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.45; text-wrap: pretty; }
-.hero .credit { position: absolute; right: 24px; bottom: 16px; font-size: 14px; color: #e8ebef; }
+/* The band */
+.band { display: grid; grid-template-columns: auto minmax(0, 580px); justify-content: space-between; gap: 8px 48px; align-items: end; padding: 18px 24px 12px; background: var(--band); color: #fff; }
+h1 { font-size: clamp(50px, 8.2vw, 124px); line-height: .86; letter-spacing: -.02em; margin-left: -.03em; white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+nav a { padding: 9px 0; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.lead { line-height: 1.42; text-wrap: pretty; }
 
-section { padding-block: clamp(64px, 9vw, 120px) 0; }
-.intro { max-width: 36em; margin-top: 20px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
-
-/* Pay lookup */
-#finder { margin-top: 36px; }
-#finder label { display: block; font-weight: 600; margin-bottom: 8px; }
-.field { position: relative; max-width: 640px; }
-.field input {
-  width: 100%; height: 64px; padding: 0 18px;
-  border: 2px solid var(--ink); border-radius: 0; background: #fff;
-  font: inherit; font-size: 24px; font-weight: 600; color: inherit;
-}
-.field input::placeholder { color: #8b94a0; opacity: 1; }
-.field ul {
-  position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 330px; overflow-y: auto;
-  margin: -2px 0 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--ink);
-}
-.field li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 18px; cursor: pointer; }
+/* The map */
+#map { position: relative; background: var(--water); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; padding: 8px 24px 0; }
+#caption { font-variant-numeric: tabular-nums; }
+#caption b { margin-right: .4em; font-size: 23px; }
+.now { margin-left: auto; }
+.top button { padding: 9px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.top button:hover { text-decoration-thickness: 3px; }
+.sea { position: relative; height: clamp(420px, calc(100vh - 240px), 820px); }
+#board { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; font-family: "National Park", "Public Sans", sans-serif; }
+#board:active { cursor: grabbing; }
+#spot { position: absolute; z-index: 2; padding: 7px 11px; background: var(--ink); color: var(--page); font-size: 16px; line-height: 1.3; pointer-events: none; white-space: nowrap; }
+#finder { position: absolute; left: 24px; bottom: 24px; width: min(400px, 31vw); }
+#finder label { display: block; margin-bottom: 8px; font-size: 23px; line-height: 1.1; }
+.field { position: relative; }
+.field input { width: 100%; height: 58px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 0; background: var(--page); font: inherit; font-size: 20px; font-weight: 600; color: inherit; }
+.field input::placeholder { color: var(--soft); opacity: 1; font-weight: 400; }
+.field ul { position: absolute; z-index: 5; bottom: calc(100% - 3px); left: 0; right: 0; max-height: 340px; overflow-y: auto; padding: 0; list-style: none; background: var(--page); border: 3px solid var(--ink); }
+.field li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; cursor: pointer; line-height: 1.35; }
 .field li span { color: var(--soft); font-variant-numeric: tabular-nums; }
-.field li[aria-selected="true"] { background: var(--ink); color: #fff; }
-.field li[aria-selected="true"] span { color: #dfe3e8; }
+.field li[aria-selected="true"] { background: var(--ink); color: var(--page); }
+.field li[aria-selected="true"] span { color: inherit; }
 .field li.none { cursor: default; color: var(--soft); }
-.try { margin-top: 10px; color: var(--soft); }
-.try button { padding: 8px 0; margin-right: 14px; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.legend { position: absolute; top: 66px; left: 46%; font-size: 15px; line-height: 1.4; pointer-events: none; }
+.legend ul { display: flex; margin-top: 6px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.legend li { width: 62px; padding-top: 14px; border-top: 0; background: linear-gradient(var(--c) 12px, transparent 12px); }
+.legend li:nth-child(1) { --c: var(--pay-0); } .legend li:nth-child(2) { --c: var(--pay-1); } .legend li:nth-child(3) { --c: var(--pay-2); }
+.legend li:nth-child(4) { --c: var(--pay-3); } .legend li:nth-child(5) { --c: var(--pay-4); }
+
+/* What the title pays */
+#pay { padding-block: 26px clamp(48px, 6vw, 80px); }
+.try { color: var(--soft); }
+.try button { padding: 9px 0; margin-right: 12px; border: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .try button:hover { text-decoration-thickness: 3px; }
-
-.answer { max-width: 25em; margin-top: 44px; font-size: clamp(24px, 3.3vw, 34px); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; text-wrap: pretty; }
-.answer b { font-weight: 800; color: #b4560f; white-space: nowrap; }
+.answer { max-width: 26em; margin-top: 26px; font-size: clamp(24px, 3.1vw, 34px); line-height: 1.26; font-weight: 600; letter-spacing: -.012em; text-wrap: pretty; }
+.answer b { font-weight: 800; color: var(--accent); white-space: nowrap; }
 .more { margin-top: 12px; color: var(--soft); }
-
-#pay figure { margin-top: 28px; }
-#plot { position: relative; height: 290px; border-bottom: 2px solid var(--ink); }
-#plot i { position: absolute; left: 0; bottom: 3px; border-radius: 50%; background: #a9b5c4; transition: transform .55s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
-#plot i.mid { background: var(--dawn); }
+#pay figure { margin-top: 24px; }
+#plot { position: relative; height: 262px; border-bottom: 3px solid var(--ink); }
+#plot i { position: absolute; left: 0; bottom: 3px; border-radius: 50%; background: var(--dot); transition: transform .55s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+#plot i.mid { background: var(--mid); }
 #plot .median { position: absolute; bottom: 0; width: 2px; background: var(--ink); transition: left .55s cubic-bezier(.2, .8, .2, 1), height .55s; }
 #plot .median span { position: absolute; bottom: 100%; left: 0; padding: 0 0 4px; font-weight: 800; white-space: nowrap; transform: translateX(-50%); }
-#plot .tip { position: absolute; top: 0; padding: 6px 10px; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.35; pointer-events: none; white-space: nowrap; }
+#plot .tip { position: absolute; top: 0; padding: 6px 10px; background: var(--ink); color: var(--page); font-size: 15px; line-height: 1.35; pointer-events: none; white-space: nowrap; }
 #axis { position: relative; height: 34px; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
 #axis span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
 #axis span:last-child { transform: translateX(-100%); }
-#pay figcaption { margin-top: 6px; color: var(--soft); font-size: 16px; }
-
-.tables { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px 64px; margin-top: 44px; }
+figcaption { margin-top: 6px; color: var(--soft); font-size: 16px; }
+.tables { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px 64px; margin-top: 40px; }
 table { width: 100%; border-collapse: collapse; align-self: start; font-variant-numeric: tabular-nums; }
-caption { text-align: left; font-size: 21px; font-weight: 800; letter-spacing: -.01em; padding-bottom: 8px; }
+caption { text-align: left; font-family: "National Park", "Public Sans", sans-serif; font-size: 23px; font-weight: 800; padding-bottom: 6px; }
 th { text-align: left; font-size: 15px; font-weight: 400; color: var(--soft); padding: 4px 0; }
 td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 th:not(:first-child), td:not(:first-child) { text-align: right; padding-left: 16px; white-space: nowrap; }
-.note { max-width: 46em; margin-top: 32px; font-size: 16px; color: var(--soft); }
+.about { columns: 2; column-gap: 64px; margin-top: 40px; font-size: 16px; color: var(--soft); }
+.about p + p { margin-top: 12px; }
 
-/* Work and projects */
-.job { display: grid; grid-template-columns: 330px 1fr; gap: 8px 48px; margin-top: 44px; }
+/* Every section after the map opens with a black band, edge to edge, and sits on one flat color */
+#game, #work, #projects, #lately, #draw { padding-bottom: clamp(48px, 6vw, 80px); box-shadow: 0 0 0 100vmax var(--field, var(--page)); clip-path: inset(0 -100vmax); background: var(--field, var(--page)); }
+#game { --field: var(--pay-0); }
+#projects { --field: var(--land-2); --line: var(--land-3); }
+#draw { --field: var(--land-0); }
+h2 { position: relative; margin: 0 calc(50% - 50vw); padding: 12px calc(50vw - 50%) 13px; background: var(--band); color: #fff; }
+.intro { max-width: 36em; margin-top: 26px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 14px; }
+.pair button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 168px; padding: 18px 20px; border: 3px solid var(--ink); background: var(--page); text-align: left; }
+.pair b { font: 800 clamp(24px, 3.4vw, 40px)/1.05 "National Park", "Public Sans", sans-serif; overflow-wrap: anywhere; }
+.pair b::first-letter { text-transform: uppercase; }
+.pair span { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pair button:hover { background: var(--land-2); }
+.pair .win, .pair .win:hover { background: var(--mid); border-color: var(--mid); color: #14181b; }
+
+/* Work, with footprints down the side */
+#trail { position: relative; padding-top: 22px; padding-left: 72px; }
+.print { position: absolute; left: 8px; width: 13px; opacity: 0; transition: opacity .5s; }
+.print.on { opacity: 1; }
+.print svg { display: block; width: 100%; fill: var(--mid); }
+.job { display: grid; grid-template-columns: 300px 1fr; gap: 8px 40px; padding: 12px 0 36px; }
 .job header p { margin-top: 4px; color: var(--soft); }
 .job ul { padding: 0; list-style: none; max-width: 38em; }
 .job li + li { margin-top: 12px; }
-.project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 72px; align-items: start; margin-top: 56px; }
-.project h3 { font-size: clamp(24px, 2.8vw, 30px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+
+.project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 72px; align-items: start; margin-top: 48px; }
+.project h3 { font-size: clamp(26px, 2.9vw, 33px); line-height: 1.08; text-wrap: balance; }
 .project p { margin-top: 10px; }
 .project .links { margin-top: 4px; }
-.bars caption { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--soft); padding: 6px 0 10px; }
+.bars caption { font: inherit; font-size: 16px; color: var(--soft); padding: 6px 0 10px; }
 .bars th { width: 46%; padding: 7px 16px 7px 0; font-size: 16px; line-height: 1.3; color: var(--ink); }
 .bars td { padding: 7px 0; border: 0; font-size: 16px; vertical-align: middle; }
 .bars td:last-child { width: 96px; }
-.bars i { display: block; height: 14px; background: #a9b5c4; }
-.bars .mine i { background: var(--dawn); }
+.bars i { display: block; height: 16px; background: var(--bar); }
+.bars .mine i { background: var(--mid); }
 .bars .mine th { font-weight: 600; }
 
-/* Photos, all in one row at their own shapes */
-.photos { display: flex; gap: 12px; margin-top: 40px; }
-.photos figure { flex: 16 1 0; } .photos .tall { flex: 9 1 0; }
+#lately ol { margin-top: 20px; padding: 0; list-style: none; }
+#lately li { display: grid; grid-template-columns: 190px 1fr; gap: 2px 40px; padding: 14px 0; border-top: 1px solid var(--line); }
+#lately li:first-child { border-top: 0; }
+#lately time { color: var(--soft); font-variant-numeric: tabular-nums; padding-top: 1px; }
+#lately p { max-width: 40em; margin-top: 2px; }
+
+/* Photos run edge to edge at their own shapes */
+.photos { display: flex; margin-top: 28px; }
+.photos figure { flex: 1 1 0; min-width: 0; }
 .photos img { display: block; width: 100%; height: auto; }
-.photos figcaption { margin-top: 8px; font-size: 15px; color: var(--soft); }
+.photos figcaption { padding: 0 24px 26px; font-size: 15px; }
 
-footer { margin-top: clamp(72px, 10vw, 140px); padding: 56px 0 64px; background: var(--ink); color: #fff; }
-.big { font-size: clamp(22px, 5vw, 48px); font-weight: 800; letter-spacing: -.03em; margin-bottom: 12px; }
+#pad { display: block; width: min(720px, 100%); aspect-ratio: 8 / 5; margin-top: 22px; background: var(--water); color: var(--ink); touch-action: none; cursor: crosshair; }
+#wipe { border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
+#padnote { color: var(--soft); }
 
+footer { position: relative; background: var(--band); color: #fff; }
+footer img { display: block; width: 100%; height: clamp(440px, 50vw, 680px); object-fit: cover; object-position: 30% 42%; }
+footer > div:not(.fine) { position: absolute; top: 0; left: 24px; right: 24px; padding-top: 28px; text-shadow: 0 1px 16px rgb(10 20 34 / .55); }
+.big { font-size: clamp(25px, 5.4vw, 76px); line-height: 1; letter-spacing: -.02em; }
+.big a { text-decoration-thickness: 3px; }
+#days { margin-top: 12px; font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
+.fine { padding: 18px 24px 40px; font-size: 16px; }
+.fine p:first-child a { display: inline-block; padding: 9px 0; margin-right: 22px; font-weight: 600; }
+.fine p + p { max-width: 62em; color: #c3cad0; }
+
+/* the page for dead links */
+.lost { font-size: clamp(38px, 6vw, 68px); line-height: 1; padding-top: 18vh; white-space: normal; }
+
+@media (max-width: 1000px) {
+  .band { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
+  .sea { height: 62vw; min-height: 300px; }
+  #finder, .legend { position: static; width: auto; margin: 0 24px; }
+  #finder { padding: 14px 0 0; max-width: 560px; }
+  .field ul { bottom: auto; top: calc(100% - 3px); }
+  .legend { padding: 14px 0 18px; }
+}
 @media (max-width: 860px) {
   .tables, .job, .project { grid-template-columns: 1fr; }
+  .about { columns: 1; }
   .photos { flex-wrap: wrap; }
-  .photos figure, .photos .tall { flex: 1 1 calc(50% - 6px); }
+  .photos figure { flex: 1 1 50%; }
   .photos img { aspect-ratio: 1; object-fit: cover; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .wrap { width: calc(100% - 36px); }
-  .hero { height: 860px; }
-  nav { gap: 0 20px; }
-  .hero .links { gap: 0 18px; }
-  .field input { font-size: 20px; height: 58px; padding: 0 14px; }
-  #plot { height: 200px; }
-  .hero .credit { right: 18px; }
+  .band, .top { padding-inline: 18px; }
+  #finder, .legend { margin-inline: 18px; }
+  h1 { font-size: 13.4vw; }
+  nav { gap: 0 18px; }
+  .band .links { gap: 0 18px; }
+  .top { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0 12px; padding-top: 6px; }
+  #caption { padding-top: 6px; line-height: 1.35; } #caption b { display: block; }
+  .now { margin: 0; padding: 9px 0; font-size: 16px; } #air span { display: none; }
+  .sea { height: 74vw; }
+  #plot { height: 150px; }
+  .pair { gap: 10px; } .pair button { min-height: 150px; padding: 14px; }
+  #trail { padding-left: 48px; } .print { left: 0; }
+  #lately li { grid-template-columns: 1fr; }
+  .photos figcaption { padding: 0 18px 14px; }
+  footer > div:not(.fine) { left: 18px; right: 18px; } .fine { padding-inline: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #plot i, #plot .median { transition: none; }
+  #plot i, #plot .median, .print { transition: none; }
+  .print { opacity: 1; }
 }
-@media print { .hero { height: auto; color: var(--ink); } .hero img, .hero::after, .credit, #pay, #outside { display: none; } }
-
-/* the page for dead links */
-.lost { font-size: clamp(38px, 6vw, 68px); line-height: 1; margin: 0 0 24px; padding-top: 18vh; }
+@media print { #map, #pay, #game, #draw, .photos, footer img { display: none; } .band { background: none; color: #000; } footer { background: none; color: #000; } footer > div:not(.fine) { position: static; } }

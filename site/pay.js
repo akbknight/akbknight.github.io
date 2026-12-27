@@ -4,15 +4,17 @@
 (() => {
   const { titles, narrow, wide, wideFrom } = PAY;
   const STEPS = 53; // the last one collects everything above the scale
-  const START = "business intelligence analyst";
   const $ = (id) => document.getElementById(id);
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const count = (n) => n.toLocaleString("en-US");
   const STATE = Object.fromEntries("AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC Washington DC,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,PR Puerto Rico,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming,GU Guam,VI Virgin Islands,MP Northern Mariana Islands".split(",").map((s) => [s.slice(0, 2), s.slice(3)]));
 
   const input = $("title"), list = $("matches"), plot = $("plot"), axis = $("axis");
-  const byName = new Map(titles.map((t) => [t[0], t]));
-  let now = byName.get(START), options = [], active = -1;
+  const ALL = MAP.row; // every filing at once
+  const byName = new Map([ALL, ...titles].map((t) => [t[0], t]));
+  const shown = () => (now === ALL ? "" : titleName(now[0]));
+  const tell = (picked) => document.dispatchEvent(new CustomEvent("title", { detail: { row: now, picked } }));
+  let now = ALL, options = [], active = -1;
 
   // ---- search
   function search(text) {
@@ -35,7 +37,7 @@
       li.setAttribute("aria-selected", i === active);
       const n = document.createElement("span");
       n.textContent = count(t[1]);
-      li.append(t[0], n);
+      li.append(titleName(t[0]), n);
       return li;
     }));
     if (!options.length && input.value.trim()) {
@@ -65,18 +67,19 @@
 
   function choose(title) {
     now = title;
-    input.value = title[0];
+    input.value = shown();
     show(false);
     draw();
+    tell(true);
     const url = new URL(location);
-    url.searchParams.set("title", title[0]);
-    url.hash = "pay";
+    if (title === ALL) url.searchParams.delete("title"); else url.searchParams.set("title", title[0]);
+    url.hash = "";
     try { history.replaceState(null, "", url); } catch { /* a local file has no address to change */ }
   }
 
   input.addEventListener("input", openList);
   input.addEventListener("focus", () => input.select());
-  input.addEventListener("blur", () => { show(false); input.value = now[0]; });
+  input.addEventListener("blur", () => { show(false); input.value = shown(); });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
     else if (e.key === "Escape") show(false);
@@ -88,7 +91,8 @@
     if (options[i]) choose(options[i]);
   });
   $("finder").addEventListener("submit", (e) => e.preventDefault());
-  document.querySelectorAll(".try button").forEach((b) => b.addEventListener("click", () => choose(byName.get(b.textContent))));
+  $("any")?.addEventListener("click", () => choose(titles[Math.floor(Math.random() * titles.length)]));
+  document.querySelectorAll(".try button:not(#any)").forEach((b) => b.addEventListener("click", () => choose(byName.get(b.textContent.toLowerCase()))));
 
   // ---- chart: 100 dots that keep their identity, so they travel when the title changes
   const dots = Array.from({ length: 100 }, (_, i) => {
@@ -116,7 +120,7 @@
     const { big, low, step } = scale();
     tip.hidden = true;
     const width = plot.clientWidth, space = plot.clientHeight - 34, col = width / STEPS;
-    const tallest = Math.max(...stacks.slice(1)), size = Math.min(15, col - 1.5), rise = Math.min(size + 1.5, space / tallest);
+    const tallest = Math.max(...stacks.slice(1)), size = Math.min(19, col - 1.5), rise = Math.min(size + 1.5, space / tallest);
 
     let i = 0;
     stacks.slice(1).forEach((n, s) => {
@@ -131,7 +135,7 @@
     label.textContent = money(p50);
 
     document.querySelector(".answer").replaceChildren(
-      `Half of the ${count(filings)} filings for ${name} offered between `, bold(money(p25)), " and ", bold(money(p75)), ". The one in the middle offered ", bold(money(p50)), ".");
+      now === ALL ? `Half of all ${count(filings)} filings offered between ` : `Half of the ${count(filings)} filings for ${titleName(name, false)} offered between `, bold(money(p25)), " and ", bold(money(p75)), ". The one in the middle offered ", bold(money(p50)), ".");
     document.querySelector(".more").textContent =
       `One in ten offered less than ${money(p10)}, and one in ten offered more than ${money(p90)}. ${count(employers)} employers filed.`;
     plot.setAttribute("aria-label", `Pay offered for ${name}: a tenth below ${money(p10)}, a quarter below ${money(p25)}, half below ${money(p50)}, three quarters below ${money(p75)}, nine tenths below ${money(p90)}.`);
@@ -181,7 +185,7 @@
 
   const asked = new URLSearchParams(location.search).get("title");
   if (asked && byName.has(asked.toLowerCase())) now = byName.get(asked.toLowerCase());
-  input.value = now[0];
+  input.value = shown();
   draw();
   addEventListener("resize", draw);
 })();

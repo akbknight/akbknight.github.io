@@ -1,4 +1,10 @@
 duckdb
 polars
 fastexcel
+pyshp
+shapely
+jinja2
+beautifulsoup4
+playwright
+pillow
 pytest

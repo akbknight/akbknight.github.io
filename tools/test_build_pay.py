@@ -4,12 +4,12 @@ import pytest
 
 from build_pay import NARROW, WIDE, build, connect, scale_for, stack
 
-COLUMNS = "case_number, case_status, visa_class, job_title, full_time_position, employer_name, worksite_state, wage_rate_of_pay_from, wage_unit_of_pay, prevailing_wage, pw_unit_of_pay"
+COLUMNS = "case_number, case_status, visa_class, job_title, full_time_position, employer_name, worksite_state, wage_rate_of_pay_from, wage_unit_of_pay, prevailing_wage, pw_unit_of_pay, worksite_city, worksite_county, worksite_postal_code"
 
 
 def row(n, title="Data Analyst", employer="Acme LLC", state="TX", pay="100000", unit="Year", local="90000",
-        status="Certified", visa="H-1B", full="Y"):
-    return (f"I-{n}", status, visa, title, full, employer, state, pay, unit, local, "Year")
+        status="Certified", visa="H-1B", full="Y", city="Dallas", county="Dallas", zip="75201"):
+    return (f"I-{n}", status, visa, title, full, employer, state, pay, unit, local, "Year", city, county, zip)
 
 
 @pytest.fixture
@@ -18,7 +18,7 @@ def make(tmp_path):
         file = (tmp_path / "filings.parquet").as_posix()
         db = duckdb.connect()
         db.execute(f"create table t ({', '.join(c.strip() + ' varchar' for c in COLUMNS.split(','))})")
-        db.executemany(f"insert into t values ({', '.join('?' * 11)})", rows)
+        db.executemany(f"insert into t values ({', '.join('?' * 14)})", rows)
         db.execute(f"copy t to '{file}' (format parquet)")
         return connect(f"read_parquet('{file}')")
     return run

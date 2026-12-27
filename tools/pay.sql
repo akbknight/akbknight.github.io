@@ -20,6 +20,9 @@ select
   trim(regexp_replace(employer_name, '\s+', ' ', 'g'))             as employer,
   employer_key(regexp_replace(employer_name, '\s+', ' ', 'g'))     as employer_id,
   worksite_state                                                   as state,
+  worksite_city                                                    as city,
+  worksite_county                                                  as county,
+  left(worksite_postal_code, 5)                                    as zip,
   try_cast(wage_rate_of_pay_from as double) * per_year(wage_unit_of_pay) as pay,
   try_cast(prevailing_wage as double) * per_year(pw_unit_of_pay)   as local_wage
 from filings

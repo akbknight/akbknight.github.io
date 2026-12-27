@@ -7,59 +7,82 @@
 <meta name="description" content="Business analyst and software engineer finishing a STEM MBA at American University. Look up what employers offered for 1,130 job titles in public labor filings.">
 <link rel="canonical" href="https://akbknight.github.io/">
 <meta property="og:title" content="Akshay Kumar, business analyst in Washington, DC">
-<meta property="og:description" content="Work, projects, and a lookup of what employers offered for 1,130 job titles.">
-<meta property="og:image" content="https://akbknight.github.io/photos/dawn-small.jpg">
+<meta property="og:description" content="Business analyst and software engineer finishing a STEM MBA at American University. Look up what employers offered for 1,130 job titles in public labor filings.">
+<meta property="og:image" content="https://akbknight.github.io/brand/card.png">
 <meta property="og:url" content="https://akbknight.github.io/">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@600;800&family=Public+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+// Night colors while the sun is down in Washington
+(() => {
+  const d = new Date(), day = (d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, lean = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365);
+  const half = Math.acos(-Math.tan(.679) * Math.tan(lean)) * 12 / Math.PI, hour = d.getUTCHours() + d.getUTCMinutes() / 60;
+  const asked = location.search.match(/[?&]sky=(day|night)/);
+  document.documentElement.dataset.sky = asked ? asked[1] : Math.abs((hour - 17.14 + 36) % 24 - 12) > half ? "night" : "day";
+})();
+</script>
 <script src="pay-data.js" defer></script>
+<script src="map-data.js" defer></script>
+<script src="map.js" defer></script>
 <script src="pay.js" defer></script>
+<script src="extras.js" defer></script>
 </head>
 <body>
 
-<header class="hero">
-  <img src="photos/dawn.jpg" srcset="photos/dawn-small.jpg 1100w, photos/dawn.jpg 2200w" sizes="(max-width: 1013px) 1093px, 100vw" width="2200" height="1650" alt="The Washington Monument and its reflection at dawn, under a sky crossed by orange contrails" fetchpriority="high">
-  <div class="wrap">
+<header class="band">
+  <div>
+    <h1>Akshay Kumar</h1>
     <nav aria-label="On this page">
-      <a href="#pay">Pay lookup</a>
+      <a href="#pay">Pay</a>
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
+      <a href="#lately">Lately</a>
       <a href="#outside">Photos</a>
     </nav>
-    <h1>Akshay Kumar</h1>
-    <p class="lead">I'm a business analyst and software engineer finishing a STEM MBA at American University in Washington, DC. I can start full-time work on May 10, 2027, anywhere in the U.S.</p>
-    <p class="links">
-      <a href="assets/Akshay_Resume.pdf">Resume (PDF)</a>
-      <a href="mailto:ak8335a@american.edu">Email</a>
-      <a href="https://www.linkedin.com/in/akshaykumardl/">LinkedIn</a>
-      <a href="https://github.com/akbknight">GitHub</a>
-    </p>
   </div>
-  <p class="credit">The Reflecting Pool at dawn. My photo.</p>
+  <div>
+    <p class="lead">I&#39;m a business analyst and software engineer finishing a STEM MBA at American University in Washington, DC. I can start full-time work on May 10, 2027, anywhere in the U.S.</p>
+    <p class="links"><a href="assets/Akshay_Resume.pdf">Resume (PDF)</a> <a href="mailto:ak8335a@american.edu">Email</a> <a href="https://www.linkedin.com/in/akshaykumardl/">LinkedIn</a> <a href="https://github.com/akbknight">GitHub</a> </p>
+  </div>
 </header>
 
 <main>
 
-<section id="pay" class="wrap">
-  <h2>What does a job title pay?</h2>
-  <p class="intro">Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles behind this box.</p>
-
+<section id="map" aria-label="Map of the filings">
+  <div class="top">
+    <p id="caption"></p>
+    <button id="pause" type="button">Pause</button>
+    <p class="now"><b id="clock"></b> in Washington<span id="air"></span></p>
+    <button id="sky" type="button">Switch to night</button>
+  </div>
+  <div class="sea">
+    <canvas id="board" role="img" aria-label="Map of the filings"></canvas>
+    <div id="spot" hidden></div>
+  </div>
   <form id="finder" role="search" autocomplete="off">
-    <label for="title">Job title</label>
+    <label for="title">What does a job title pay?</label>
     <div class="field">
-      <input id="title" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" spellcheck="false" placeholder="business intelligence analyst">
+      <input id="title" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" spellcheck="false" placeholder="Type a job title">
       <ul id="matches" role="listbox" aria-label="Matching job titles" hidden></ul>
     </div>
   </form>
-  <p class="try">Or try
+  <div class="legend">
+    <p>Color is the middle offer. Height is how many filings.</p>
+    <ul aria-hidden="true"><li></li><li>$90k</li><li>$110k</li><li>$130k</li><li>$160k</li></ul>
+  </div>
+</section>
+
+<section id="pay" class="wrap">
+  <p class="try">Try
     <button type="button">data analyst</button>
     <button type="button">data engineer</button>
     <button type="button">supply chain analyst</button>
-    <button type="button">product manager</button>
     <button type="button">assistant professor</button>
+    <button type="button">all jobs</button>
+    or <button type="button" id="any">pick one for me</button>
   </p>
 
   <div id="result" aria-live="polite">
@@ -70,7 +93,7 @@
   <figure>
     <div id="plot" role="img" aria-label=""></div>
     <div id="axis" aria-hidden="true"></div>
-    <figcaption>Each dot is 1 in 100 filings for that title. The orange dots are the middle half. <span id="scale"></span></figcaption>
+    <figcaption>Each dot is 1 in 100 filings. The orange dots are the middle half. <span id="scale"></span></figcaption>
   </figure>
 
   <div class="tables">
@@ -86,135 +109,131 @@
     </table>
   </div>
 
-  <p class="note">I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. <a href="https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql">Read the SQL</a>.</p>
+  <div class="about">
+    <p>Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles behind the box on the map.</p>
+    <p>I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href="https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql">Read the SQL</a>.</p>
+    <p>Each tile is 80 kilometers across. I placed a filing by the ZIP code of the workplace, or by its county when the Census Bureau has no area for that ZIP. The 793 filings in Alaska, Hawaii and the island territories count in the numbers but aren&#39;t on the map.</p>
+  </div>
+</section>
+
+<section id="game" class="wrap">
+  <h2>Which one pays more?</h2>
+  <div class="pair"><button type="button"></button><button type="button"></button></div>
+  <p aria-live="polite">Middle offers from the same filings. Click the one you think is higher.</p>
 </section>
 
 <section id="work" class="wrap">
   <h2>Where I've worked</h2>
-
-  <article class="job">
-    <header>
-      <h3>U.S. Embassy New Delhi</h3>
-      <p>Business Analyst<br>November 2022 to September 2025</p>
-    </header>
-    <ul>
-      <li>Forecast weekly visa demand by category from 10 years of application data, using SQL and Python, so managers had a basis for staffing decisions in peak season.</li>
-      <li>Replaced a manual complaint log with an intake workflow in Power Apps, Power Automate and SharePoint.</li>
-      <li>Deployed vetting software across U.S. diplomatic posts in India.</li>
-      <li>Built a Power Apps portal for IT device requests, upgrades and retirements, which made the hardware inventory more accurate.</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <header>
-      <h3>AIS Info</h3>
-      <p>Software Engineer, for Capital One<br>November 2021 to November 2022</p>
-    </header>
-    <ul>
-      <li>Built Java pipelines that combined U.S. federal court records into bankruptcy datasets for Capital One.</li>
-      <li>Built a database of U.S. death records that banks used to screen loans for identity and fraud risk.</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <header>
-      <h3>MS Star Computers</h3>
-      <p>Software Application Developer<br>July 2018 to November 2021</p>
-    </header>
-    <ul>
-      <li>Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.</li>
-      <li>Handled hardware requirements, vendor orders and workstation setup for regional centers.</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <header>
-      <h3>School</h3>
-    </header>
-    <ul>
-      <li>American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.</li>
-      <li>Maharishi Dayanand University, India. Bachelor of Technology in Computer Science and Engineering, 2021.</li>
-    </ul>
-  </article>
+  <div id="trail">
+    <article class="job">
+      <header>
+        <h3>U.S. Embassy New Delhi</h3>
+        <p>Business Analyst<br>November 2022 to September 2025</p>
+      </header>
+      <ul><li>Forecast weekly visa demand by category from 10 years of application data, using SQL and Python, so managers had a basis for staffing decisions in peak season.</li><li>Replaced a manual complaint log with an intake workflow in Power Apps, Power Automate and SharePoint.</li><li>Deployed vetting software across U.S. diplomatic posts in India.</li><li>Built a Power Apps portal for IT device requests, upgrades and retirements, which made the hardware inventory more accurate.</li></ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>AIS Info</h3>
+        <p>Software Engineer, for Capital One<br>November 2021 to November 2022</p>
+      </header>
+      <ul><li>Built Java pipelines that combined U.S. federal court records into bankruptcy datasets for Capital One.</li><li>Built a database of U.S. death records that banks used to screen loans for identity and fraud risk.</li></ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>MS Star Computers</h3>
+        <p>Software Application Developer<br>July 2018 to November 2021</p>
+      </header>
+      <ul><li>Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.</li><li>Handled hardware requirements, vendor orders and workstation setup for regional centers.</li></ul>
+    </article>
+    <article class="job">
+      <header><h3>School</h3></header>
+      <ul><li>American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.</li><li>Maharishi Dayanand University, India. Bachelor of Technology in Computer Science and Engineering, 2021.</li></ul>
+    </article>
+  </div>
 </section>
 
 <section id="projects" class="wrap">
   <h2>Projects</h2>
   <p class="intro">In two of these, a simple answer did as well as my model or better. I left that in.</p>
-
   <article class="project">
     <div>
       <h3>The simple sales forecast was just as good</h3>
       <p>I forecast U.S. retail sales a year ahead from Federal Reserve data, for four separate years. My seasonal model was off by 1.52% on average. Taking the last month and adding the usual monthly change was off by 1.54%, so I'd start with that.</p>
-      <p class="links"><a href="https://akbknight.github.io/us-retail-sales-forecast/">See the forecast</a> <a href="https://github.com/akbknight/us-retail-sales-forecast">Code</a></p>
+      <p class="links"><a href="https://akbknight.github.io/us-retail-sales-forecast/">See the forecast</a> <a href="https://github.com/akbknight/us-retail-sales-forecast">Code</a> </p>
     </div>
     <table class="bars">
       <caption>Average error over four years. Lower is better.</caption>
-      <tbody>
-        <tr class="mine"><th scope="row">My seasonal model</th><td><i style="width:13.9%"></i></td><td>1.52%</td></tr>
-        <tr><th scope="row">Last month plus the usual change</th><td><i style="width:14.0%"></i></td><td>1.54%</td></tr>
-        <tr><th scope="row">Same month last year</th><td><i style="width:23.7%"></i></td><td>2.60%</td></tr>
-        <tr><th scope="row">A trend line through all the years</th><td><i style="width:100.0%"></i></td><td>10.97%</td></tr>
-      </tbody>
+      <tbody><tr class="mine"><th scope="row">My seasonal model</th><td><i style="width:13.9%"></i></td><td>1.52%</td></tr><tr><th scope="row">Last month plus the usual change</th><td><i style="width:14.0%"></i></td><td>1.54%</td></tr><tr><th scope="row">Same month last year</th><td><i style="width:23.7%"></i></td><td>2.60%</td></tr><tr><th scope="row">A trend line through all the years</th><td><i style="width:100.0%"></i></td><td>10.97%</td></tr></tbody>
     </table>
   </article>
-
   <article class="project">
     <div>
       <h3>One median edged out seven models</h3>
       <p>I took 93,638 grants from IRS Form 990 filings, 2019 to 2021, and tried to predict the size of a foundation's next grant. The foundation's own median grant came closer than all seven models I tested, and every one missed by a lot. The dashboard says not to budget with them.</p>
-      <p class="links"><a href="https://akbknight.github.io/irs990-grant-dashboard/">See the dashboard</a> <a href="https://github.com/akbknight/irs990-grant-dashboard">Code</a></p>
+      <p class="links"><a href="https://akbknight.github.io/irs990-grant-dashboard/">See the dashboard</a> <a href="https://github.com/akbknight/irs990-grant-dashboard">Code</a> </p>
     </div>
     <table class="bars">
       <caption>Average miss per grant in 2020. Lower is better.</caption>
-      <tbody>
-        <tr><th scope="row">The foundation's own median</th><td><i style="width:71.0%"></i></td><td>$72,462</td></tr>
-        <tr class="mine"><th scope="row">My best model, a regression</th><td><i style="width:71.1%"></i></td><td>$72,635</td></tr>
-        <tr><th scope="row">One median for every foundation</th><td><i style="width:75.3%"></i></td><td>$76,889</td></tr>
-        <tr class="mine"><th scope="row">My worst model</th><td><i style="width:100.0%"></i></td><td>$102,106</td></tr>
-      </tbody>
+      <tbody><tr><th scope="row">The foundation&#39;s own median</th><td><i style="width:71.0%"></i></td><td>$72,462</td></tr><tr class="mine"><th scope="row">My best model, a regression</th><td><i style="width:71.1%"></i></td><td>$72,635</td></tr><tr><th scope="row">One median for every foundation</th><td><i style="width:75.3%"></i></td><td>$76,889</td></tr><tr class="mine"><th scope="row">My worst model</th><td><i style="width:100.0%"></i></td><td>$102,106</td></tr></tbody>
     </table>
   </article>
-
   <article class="project">
     <div>
       <h3>Guessing the work from the job title</h3>
       <p>Employers type job titles any way they like. I trained a small model on 226,600 labor filings to sort titles into 12 kinds of work, then tested it on 115,452 later ones. Its edge is on titles it has never seen: 71.6% right, against 51.2% for looking up the exact title.</p>
-      <p class="links"><a href="https://github.com/akbknight/winter-ai-30">Code</a></p>
+      <p class="links"><a href="https://github.com/akbknight/winter-ai-30">Code</a> </p>
     </div>
     <table class="bars">
       <caption>Titles sorted correctly. Higher is better.</caption>
-      <tbody>
-        <tr class="mine"><th scope="row">My model</th><td><i style="width:81.2%"></i></td><td>81.2%</td></tr>
-        <tr><th scope="row">Looking up the exact title</th><td><i style="width:76.5%"></i></td><td>76.5%</td></tr>
-        <tr><th scope="row">Always guessing the most common</th><td><i style="width:42.2%"></i></td><td>42.2%</td></tr>
-      </tbody>
+      <tbody><tr class="mine"><th scope="row">My model</th><td><i style="width:81.2%"></i></td><td>81.2%</td></tr><tr><th scope="row">Looking up the exact title</th><td><i style="width:76.5%"></i></td><td>76.5%</td></tr><tr><th scope="row">Always guessing the most common</th><td><i style="width:42.2%"></i></td><td>42.2%</td></tr></tbody>
     </table>
   </article>
 </section>
 
-<section id="outside" class="wrap">
-  <h2>Outside work</h2>
-  <p class="intro">I take a lot of photos around Washington and put them on <a href="https://www.pexels.com/@akbknight/">Pexels</a>, free to use. I also wrote a novella, <a href="https://www.amazon.com/dp/B0FCMZW2N1">Dawn's Hunger</a>.</p>
-  <div class="photos">
-    <figure class="tall"><img src="photos/columns.jpg" width="900" height="1200" loading="lazy" alt="Morning light between the marble columns of the Lincoln Memorial, with the Washington Monument far behind"><figcaption>Lincoln Memorial</figcaption></figure>
-    <figure><img src="photos/bridge.jpg" width="1200" height="900" loading="lazy" alt="A rusted truss bridge over gray water under heavy cloud"><figcaption>Old truss bridge</figcaption></figure>
-    <figure class="tall"><img src="photos/train.jpg" width="900" height="1200" loading="lazy" alt="A blue and red Amtrak locomotive, number 318, stopped at a platform"><figcaption>Amtrak 318</figcaption></figure>
-    <figure><img src="photos/lanterns.jpg" width="1200" height="900" loading="lazy" alt="Giant glowing jellyfish lanterns at night"><figcaption>Lanterns at the National Zoo</figcaption></figure>
+<section id="lately" class="wrap">
+  <h2>Lately</h2>
+  <ol>
+    <li><time datetime="2026-12-26">December 26, 2026</time><div><h3><a href="https://github.com/akbknight/akbknight.github.io">Put the filings on a map</a></h3><p>307,105 labor filings on 1,483 tiles, so you can see where a job title is hired and what it pays there.</p></div></li>
+    <li><time datetime="2026-12-26">December 26, 2026</time><div><h3><a href="https://github.com/akbknight/college-peer-report">Find the 15 schools most like yours</a></h3><p>Type a university&#39;s name and get its closest peers, with where it leads and where it trails. The data is the College Scorecard.</p></div></li>
+    <li><time datetime="2026-12-26">December 26, 2026</time><div><h3><a href="https://github.com/akbknight/winter-ai-30/tree/main/day04-self-attention">Built self-attention from scratch</a></h3><p>It sorted job titles right 81.1% of the time. Averaging the words got 81.0%.</p></div></li>
+    <li><time datetime="2026-12-24">December 24, 2026</time><div><h3><a href="https://github.com/akbknight/winter-ai-30/tree/main/day03-numpy-net">Built a small neural net in numpy</a></h3><p>81.8% right, against 81.2% for the simple model. Adding the employer&#39;s name helped more, by 1.9 points.</p></div></li>
+    <li><time datetime="2026-12-23">December 23, 2026</time><div><h3><a href="https://github.com/akbknight/winter-ai-30/tree/main/day02-learning-curves">Checked whether more data would help</a></h3><p>Going from 100,000 filings to 153,949 took the model from 81.8% to 82.1%. The employer&#39;s name took it to 83.8%.</p></div></li>
+    <li><time datetime="2026-12-22">December 22, 2026</time><div><h3><a href="https://github.com/akbknight/winter-ai-30/tree/main/day01-lca-baseline">Taught a model to read job titles</a></h3><p>81.2% right on filings from later months, with 12 kinds of work to choose from.</p></div></li>
+  </ol>
+</section>
+
+<section id="outside">
+  <div class="wrap">
+    <h2>Outside work</h2>
+    <p class="intro">I take a lot of photos around Washington and put them on <a href="https://www.pexels.com/@akbknight/">Pexels</a>, free to use. I also wrote a novella, <a href="https://www.amazon.com/dp/B0FCMZW2N1">Dawn's Hunger</a>.</p>
   </div>
+  <div class="photos">
+<figure style="flex-grow:0.75"><img src="photos/columns.jpg" width="900" height="1200" loading="lazy" alt="Morning light between the marble columns of the Lincoln Memorial, with the Washington Monument far behind"><figcaption>Lincoln Memorial</figcaption></figure>
+<figure style="flex-grow:1.333"><img src="photos/bridge.jpg" width="1200" height="900" loading="lazy" alt="A rusted truss bridge over gray water under heavy cloud"><figcaption>Old truss bridge</figcaption></figure>
+<figure style="flex-grow:0.75"><img src="photos/train.jpg" width="900" height="1200" loading="lazy" alt="A blue and red Amtrak locomotive, number 318, stopped at a platform"><figcaption>Amtrak 318</figcaption></figure>
+<figure style="flex-grow:1.333"><img src="photos/lanterns.jpg" width="1200" height="900" loading="lazy" alt="Giant glowing jellyfish lanterns at night"><figcaption>Lanterns at the National Zoo</figcaption></figure>
+  </div>
+</section>
+
+<section id="draw" class="wrap">
+  <h2>Draw me something</h2>
+  <p class="intro">Use your finger or the mouse. The drawing travels inside the link, so nothing is saved here.</p>
+  <canvas id="pad" role="img" aria-label="Drawing pad"></canvas>
+  <p class="links"><a id="send" href="mailto:ak8335a@american.edu" data-to="ak8335a@american.edu">Email it to me</a> <button id="wipe" type="button">Wipe it</button> <span id="padnote" aria-live="polite"></span></p>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
+  <img src="photos/dawn-small.jpg" srcset="photos/dawn-small.jpg 1100w, photos/dawn.jpg 2200w" sizes="100vw" width="2200" height="1650" loading="lazy" alt="The Washington Monument and its reflection at dawn, under a sky crossed by orange contrails">
+  <div>
     <p class="big"><a href="mailto:ak8335a@american.edu">ak8335a@american.edu</a></p>
-    <p class="links">
-      <a href="assets/Akshay_Resume.pdf">Resume (PDF)</a>
-      <a href="https://www.linkedin.com/in/akshaykumardl/">LinkedIn</a>
-      <a href="https://github.com/akbknight">GitHub</a>
-      <a href="https://github.com/akbknight/akbknight.github.io">Code for this site</a>
-    </p>
+    <p id="days" data-start="2027-05-10">I can start on May 10, 2027</p>
+  </div>
+  <div class="fine">
+    <p><a href="assets/Akshay_Resume.pdf">Resume (PDF)</a> <a href="https://www.linkedin.com/in/akshaykumardl/">LinkedIn</a> <a href="https://github.com/akbknight">GitHub</a> <a href="https://github.com/akbknight/akbknight.github.io">Code for this site</a></p>
+    <p>Design 1, December 26, 2026. A new one goes up most Sundays. The map started from Andrej Karpathy's <a href="https://karpathy.ai/usaciv/">map of the U.S. as a strategy game</a>, and the drawing pad from NetworkChuck's <a href="https://github.com/theNetworkChuck/the-burrow">family dashboard</a>.</p>
   </div>
 </footer>
 
