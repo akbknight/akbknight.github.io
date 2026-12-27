@@ -1,65 +1,39 @@
 # akbknight.github.io
 
-Personal portfolio website for Akshay Kumar = software engineer and MBA candidate specializing in data analytics and business intelligence. Live at [akbknight.github.io](https://akbknight.github.io).
+My site, at [akbknight.github.io](https://akbknight.github.io). It's plain HTML, CSS and JavaScript, and nothing has to be built before it's published.
 
-## What this project is
+- `site/` is what gets served.
+- `tools/` makes the data behind the job title lookup.
 
-A performance-first portfolio built to showcase five years of professional work spanning government systems engineering, enterprise backend infrastructure, and data analytics. The site uses a sticky sidebar navigation pattern with scroll-spy tracking, smooth Framer Motion transitions, and a custom cursor — presenting experience, projects, and creative work in a single, cohesive layout.
+## The pay lookup
 
-The design system is minimal by intent: amber gold accents on a near-black background in dark mode, persistent preference storage, and zero reliance on third-party UI component libraries. Every interaction is purpose-built.
+Before an employer can hire someone on an H-1B visa, it files the job title and the pay with the Labor Department. The lookup uses the filings decided from April to September 2026.
 
-## Key features
-
-- Sticky sidebar layout with real-time scroll-spy section tracking
-- Dark and light mode with `localStorage` persistence
-- Custom cursor — precise dot plus spring-physics ring (Framer Motion `useSpring`)
-- Section entrance animations driven by IntersectionObserver
-- Photography section pulling live Pexels API data filtered to `@akbknight` uploads
-- Fully responsive — breakpoint-tuned for 375px mobile through 1440px desktop
-- Static export via Next.js 16 with GitHub Actions CI/CD to GitHub Pages
-
-## Tech stack
-
-| Layer | Technology |
+| Step | Filings |
 |---|---|
-| Framework | Next.js 16 (static export) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Animation | Framer Motion |
-| Fonts | Zodiak (display) · Satoshi (body) · JetBrains Mono (code) |
-| Icons | Lucide React |
-| CI/CD | GitHub Actions → GitHub Pages |
+| H-1B filings in the two files | 342,052 |
+| Certified and full time | 307,920 |
+| Kept after dropping 22 with impossible pay | 307,898 |
+| Filed under one of the 1,130 titles you can look up | 166,153 |
 
-## How to run
+- Hourly, weekly, two-week and monthly pay is turned into yearly pay.
+- A filing is dropped if its pay works out to more than 20 times the local wage on the same form. Of those 22, 19 are a yearly salary typed as an hourly or weekly rate. My first cutoff was 8 times, and it threw out real surgeons and oncologists.
+- A title needs at least 20 filings from at least 3 employers.
+- Spelling, capitals and endings like LLC don't split a title or an employer.
 
-```bash
-# Clone the repository
-git clone https://github.com/akbknight/akbknight.github.io.git
-cd akbknight.github.io
+What it can't tell you: the pay is what the employer wrote on the form, not what anyone was paid. A filing isn't a visa, and one filing can cover several workers.
 
-# Install dependencies
-npm install
+## Rebuild the data
 
-# Start development server
-npm run dev
-# Opens at http://localhost:3000
+Download `LCA_FY2026_Q3.xlsx` and `LCA_FY2026_Q4.xlsx` from the [Labor Department](https://www.dol.gov/agencies/eta/foreign-labor/performance) into a folder called `data`, then:
 
-# Build static export
-npm run build
-# Output goes to the /out directory
+```
+pip install -r tools/requirements.txt
+python tools/pay_columns.py data
+python tools/build_pay.py data site/pay-data.js
+python -m pytest tools
 ```
 
-**Requirements:** Node.js 18+. The photography section reads a `PEXELS_API_KEY` environment variable. Without it the section renders as a graceful fallback — nothing breaks.
+All the counting is in [`tools/pay.sql`](tools/pay.sql).
 
-## Skills demonstrated
-
-- **Component architecture:** custom hooks (`useScrollSpy`), context-driven theming (`ThemeProvider`), strict TypeScript throughout
-- **Animation engineering:** Framer Motion spring physics, scroll-triggered variants, velocity-deformed cursor tracking
-- **CI/CD:** GitHub Actions workflow with secret injection, Next.js static export, and automated GitHub Pages deployment
-- **Responsive design:** mobile-first layout with Tailwind breakpoints, fluid typography, no layout shift on load
-- **Performance:** static site generation, `next/font` optimization, lazy-loaded Pexels assets
-
-## Author
-
-**Akshay Kumar**
-[linkedin.com/in/akshaykumardl](https://www.linkedin.com/in/akshaykumardl/)
+The version before this one was a Next.js app. It's still in the commit history.
