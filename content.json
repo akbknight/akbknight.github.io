@@ -241,6 +241,12 @@
  "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
  "log": [
   {
+   "date": "2026-12-28",
+   "title": "Split a small GPT into 8 experts",
+   "text": "Trained on 183,220 H-1B filings, it got 4% better at predicting new ones for the same work. A random table beat the learned router, and counting words still named the occupation best: 68.6% against 66.9%.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day06-mixture-of-experts"
+  },
+  {
    "date": "2026-12-27",
    "title": "Trained a small GPT from scratch",
    "text": "It learned from the job descriptions of 751 occupations. Shown a line from a job it had never seen, it picked the right one of ten 62.4% of the time. Matching words got 64.4%, and both together 74.9%.",
