@@ -1,314 +1,314 @@
 {
-  "name": "Akshay Kumar",
-  "title": "Akshay Kumar, business analyst in Washington, DC",
-  "description": "Business analyst and software engineer finishing a STEM MBA at American University. Look up what employers offered for 1,130 job titles in public labor filings.",
-  "lead": "I'm a business analyst and software engineer finishing a STEM MBA at American University in Washington, DC. I can start full-time work on May 10, 2027, anywhere in the U.S.",
-  "start": "2027-05-10",
-  "links": [
+ "name": "Akshay Kumar",
+ "title": "Akshay Kumar, business analyst in Washington, DC",
+ "description": "Business analyst and software engineer finishing a STEM MBA at American University. Look up what employers offered for 1,130 job titles in public labor filings.",
+ "lead": "I'm a business analyst and software engineer finishing a STEM MBA at American University in Washington, DC. I can start full-time work on May 10, 2027, anywhere in the U.S.",
+ "start": "2027-05-10",
+ "links": [
+  [
+   "Resume (PDF)",
+   "assets/Akshay_Resume.pdf"
+  ],
+  [
+   "Email",
+   "mailto:ak8335a@american.edu"
+  ],
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/in/akshaykumardl/"
+  ],
+  [
+   "GitHub",
+   "https://github.com/akbknight"
+  ]
+ ],
+ "jobs": [
+  {
+   "place": "U.S. Embassy New Delhi",
+   "role": "Business Analyst",
+   "when": "November 2022 to September 2025",
+   "did": [
+    "Forecast weekly visa demand by category from 10 years of application data, using SQL and Python, so managers had a basis for staffing decisions in peak season.",
+    "Replaced a manual complaint log with an intake workflow in Power Apps, Power Automate and SharePoint.",
+    "Deployed vetting software across U.S. diplomatic posts in India.",
+    "Built a Power Apps portal for IT device requests, upgrades and retirements, which made the hardware inventory more accurate."
+   ]
+  },
+  {
+   "place": "AIS Info",
+   "role": "Software Engineer, for Capital One",
+   "when": "November 2021 to November 2022",
+   "did": [
+    "Built Java pipelines that combined U.S. federal court records into bankruptcy datasets for Capital One.",
+    "Built a database of U.S. death records that banks used to screen loans for identity and fraud risk."
+   ]
+  },
+  {
+   "place": "MS Star Computers",
+   "role": "Software Application Developer",
+   "when": "July 2018 to November 2021",
+   "did": [
+    "Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.",
+    "Handled hardware requirements, vendor orders and workstation setup for regional centers."
+   ]
+  }
+ ],
+ "school": [
+  "American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.",
+  "Maharishi Dayanand University, India. Bachelor of Technology in Computer Science and Engineering, 2021."
+ ],
+ "projects": [
+  {
+   "title": "The simple sales forecast was just as good",
+   "text": "I forecast U.S. retail sales a year ahead from Federal Reserve data, for four separate years. My seasonal model was off by 1.52% on average. Taking the last month and adding the usual monthly change was off by 1.54%, so I'd start with that.",
+   "links": [
     [
-      "Resume (PDF)",
-      "assets/Akshay_Resume.pdf"
+     "See the forecast",
+     "https://akbknight.github.io/us-retail-sales-forecast/"
     ],
     [
-      "Email",
-      "mailto:ak8335a@american.edu"
-    ],
-    [
-      "LinkedIn",
-      "https://www.linkedin.com/in/akshaykumardl/"
-    ],
-    [
-      "GitHub",
-      "https://github.com/akbknight"
+     "Code",
+     "https://github.com/akbknight/us-retail-sales-forecast"
     ]
-  ],
-  "jobs": [
+   ],
+   "caption": "Average error over four years. Lower is better.",
+   "bars": [
     {
-      "place": "U.S. Embassy New Delhi",
-      "role": "Business Analyst",
-      "when": "November 2022 to September 2025",
-      "did": [
-        "Forecast weekly visa demand by category from 10 years of application data, using SQL and Python, so managers had a basis for staffing decisions in peak season.",
-        "Replaced a manual complaint log with an intake workflow in Power Apps, Power Automate and SharePoint.",
-        "Deployed vetting software across U.S. diplomatic posts in India.",
-        "Built a Power Apps portal for IT device requests, upgrades and retirements, which made the hardware inventory more accurate."
-      ]
+     "label": "My seasonal model",
+     "width": 13.9,
+     "value": "1.52%",
+     "mine": true
     },
     {
-      "place": "AIS Info",
-      "role": "Software Engineer, for Capital One",
-      "when": "November 2021 to November 2022",
-      "did": [
-        "Built Java pipelines that combined U.S. federal court records into bankruptcy datasets for Capital One.",
-        "Built a database of U.S. death records that banks used to screen loans for identity and fraud risk."
-      ]
+     "label": "Last month plus the usual change",
+     "width": 14.0,
+     "value": "1.54%",
+     "mine": false
     },
     {
-      "place": "MS Star Computers",
-      "role": "Software Application Developer",
-      "when": "July 2018 to November 2021",
-      "did": [
-        "Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.",
-        "Handled hardware requirements, vendor orders and workstation setup for regional centers."
-      ]
+     "label": "Same month last year",
+     "width": 23.7,
+     "value": "2.60%",
+     "mine": false
+    },
+    {
+     "label": "A trend line through all the years",
+     "width": 100.0,
+     "value": "10.97%",
+     "mine": false
     }
-  ],
-  "school": [
-    "American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.",
-    "Maharishi Dayanand University, India. Bachelor of Technology in Computer Science and Engineering, 2021."
-  ],
-  "projects": [
+   ]
+  },
+  {
+   "title": "One median edged out seven models",
+   "text": "I took 93,638 grants from IRS Form 990 filings, 2019 to 2021, and tried to predict the size of a foundation's next grant. The foundation's own median grant came closer than all seven models I tested, and every one missed by a lot. The dashboard says not to budget with them.",
+   "links": [
+    [
+     "See the dashboard",
+     "https://akbknight.github.io/irs990-grant-dashboard/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/irs990-grant-dashboard"
+    ]
+   ],
+   "caption": "Average miss per grant in 2020. Lower is better.",
+   "bars": [
     {
-      "title": "The simple sales forecast was just as good",
-      "text": "I forecast U.S. retail sales a year ahead from Federal Reserve data, for four separate years. My seasonal model was off by 1.52% on average. Taking the last month and adding the usual monthly change was off by 1.54%, so I'd start with that.",
-      "links": [
-        [
-          "See the forecast",
-          "https://akbknight.github.io/us-retail-sales-forecast/"
-        ],
-        [
-          "Code",
-          "https://github.com/akbknight/us-retail-sales-forecast"
-        ]
-      ],
-      "caption": "Average error over four years. Lower is better.",
-      "bars": [
-        {
-          "label": "My seasonal model",
-          "width": 13.9,
-          "value": "1.52%",
-          "mine": true
-        },
-        {
-          "label": "Last month plus the usual change",
-          "width": 14.0,
-          "value": "1.54%",
-          "mine": false
-        },
-        {
-          "label": "Same month last year",
-          "width": 23.7,
-          "value": "2.60%",
-          "mine": false
-        },
-        {
-          "label": "A trend line through all the years",
-          "width": 100.0,
-          "value": "10.97%",
-          "mine": false
-        }
-      ]
+     "label": "The foundation's own median",
+     "width": 71.0,
+     "value": "$72,462",
+     "mine": false
     },
     {
-      "title": "One median edged out seven models",
-      "text": "I took 93,638 grants from IRS Form 990 filings, 2019 to 2021, and tried to predict the size of a foundation's next grant. The foundation's own median grant came closer than all seven models I tested, and every one missed by a lot. The dashboard says not to budget with them.",
-      "links": [
-        [
-          "See the dashboard",
-          "https://akbknight.github.io/irs990-grant-dashboard/"
-        ],
-        [
-          "Code",
-          "https://github.com/akbknight/irs990-grant-dashboard"
-        ]
-      ],
-      "caption": "Average miss per grant in 2020. Lower is better.",
-      "bars": [
-        {
-          "label": "The foundation's own median",
-          "width": 71.0,
-          "value": "$72,462",
-          "mine": false
-        },
-        {
-          "label": "My best model, a regression",
-          "width": 71.1,
-          "value": "$72,635",
-          "mine": true
-        },
-        {
-          "label": "One median for every foundation",
-          "width": 75.3,
-          "value": "$76,889",
-          "mine": false
-        },
-        {
-          "label": "My worst model",
-          "width": 100.0,
-          "value": "$102,106",
-          "mine": true
-        }
-      ]
+     "label": "My best model, a regression",
+     "width": 71.1,
+     "value": "$72,635",
+     "mine": true
     },
     {
-      "title": "Guessing the work from the job title",
-      "text": "Employers type job titles any way they like. I trained a small model on 226,600 labor filings to sort titles into 12 kinds of work, then tested it on 115,452 later ones. Its edge is on titles it has never seen: 71.6% right, against 51.2% for looking up the exact title.",
-      "links": [
-        [
-          "Code",
-          "https://github.com/akbknight/winter-ai-30"
-        ]
-      ],
-      "caption": "Titles sorted correctly. Higher is better.",
-      "bars": [
-        {
-          "label": "My model",
-          "width": 81.2,
-          "value": "81.2%",
-          "mine": true
-        },
-        {
-          "label": "Looking up the exact title",
-          "width": 76.5,
-          "value": "76.5%",
-          "mine": false
-        },
-        {
-          "label": "Always guessing the most common",
-          "width": 42.2,
-          "value": "42.2%",
-          "mine": false
-        }
-      ]
+     "label": "One median for every foundation",
+     "width": 75.3,
+     "value": "$76,889",
+     "mine": false
     },
     {
-      "title": "Eight rooms did the work of 20",
-      "text": "I gave a program 180 made-up meeting requests and 20 rooms for one day. It placed 66. Rooms weren't what stopped the rest: 102 had invited someone without clearance, and 12 needed people who were never free together. With eight rooms it places just as many.",
-      "links": [
-        [
-          "Try your own rules",
-          "https://akbknight.github.io/scheduling-optimizer/"
-        ],
-        [
-          "Code",
-          "https://github.com/akbknight/scheduling-optimizer"
-        ]
-      ],
-      "caption": "Meetings placed that day, by rooms open.",
-      "bars": [
-        {
-          "label": "4 rooms",
-          "width": 66.7,
-          "value": "44",
-          "mine": false
-        },
-        {
-          "label": "8 rooms",
-          "width": 100.0,
-          "value": "66",
-          "mine": true
-        },
-        {
-          "label": "20 rooms",
-          "width": 100.0,
-          "value": "66",
-          "mine": false
-        }
-      ]
+     "label": "My worst model",
+     "width": 100.0,
+     "value": "$102,106",
+     "mine": true
     }
-  ],
-  "photos": [
+   ]
+  },
+  {
+   "title": "Guessing the work from the job title",
+   "text": "Employers type job titles any way they like. I trained a small model on 226,600 labor filings to sort titles into 12 kinds of work, then tested it on 115,452 later ones. Its edge is on titles it has never seen: 71.6% right, against 51.2% for looking up the exact title.",
+   "links": [
+    [
+     "Code",
+     "https://github.com/akbknight/winter-ai-30"
+    ]
+   ],
+   "caption": "Titles sorted correctly. Higher is better.",
+   "bars": [
     {
-      "file": "photos/columns.jpg",
-      "w": 900,
-      "h": 1200,
-      "alt": "Morning light between the marble columns of the Lincoln Memorial, with the Washington Monument far behind",
-      "name": "Lincoln Memorial"
+     "label": "My model",
+     "width": 81.2,
+     "value": "81.2%",
+     "mine": true
     },
     {
-      "file": "photos/bridge.jpg",
-      "w": 1200,
-      "h": 900,
-      "alt": "A rusted truss bridge over gray water under heavy cloud",
-      "name": "Old truss bridge"
+     "label": "Looking up the exact title",
+     "width": 76.5,
+     "value": "76.5%",
+     "mine": false
     },
     {
-      "file": "photos/train.jpg",
-      "w": 900,
-      "h": 1200,
-      "alt": "A blue and red Amtrak locomotive, number 318, stopped at a platform",
-      "name": "Amtrak 318"
-    },
-    {
-      "file": "photos/lanterns.jpg",
-      "w": 1200,
-      "h": 900,
-      "alt": "Giant glowing jellyfish lanterns at night",
-      "name": "Lanterns at the National Zoo"
+     "label": "Always guessing the most common",
+     "width": 42.2,
+     "value": "42.2%",
+     "mine": false
     }
-  ],
-  "outside": "I take a lot of photos around Washington and put them on <a href=\"https://www.pexels.com/@akbknight/\">Pexels</a>, free to use. I also wrote a novella, <a href=\"https://www.amazon.com/dp/B0FCMZW2N1\">Dawn's Hunger</a>.",
-  "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
-  "log": [
+   ]
+  },
+  {
+   "title": "Eight rooms did the work of 20",
+   "text": "I gave a program 180 made-up meeting requests and 20 rooms for one day. It placed 66. Rooms weren't what stopped the rest: 102 had invited someone without clearance, and 12 needed people who were never free together. With eight rooms it places just as many.",
+   "links": [
+    [
+     "Try your own rules",
+     "https://akbknight.github.io/scheduling-optimizer/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/scheduling-optimizer"
+    ]
+   ],
+   "caption": "Meetings placed that day, by rooms open.",
+   "bars": [
     {
-      "date": "2026-12-29",
-      "title": "Read the pay and the workplace from job postings",
-      "text": "Rules and two small models running on a laptop read the base pay from 200 new postings about equally well: 87.0%, 87.5% and 88.0% exactly right. For remote, hybrid or on-site, NVIDIA's Nemotron won, 70.5% against 39.5% for the rules.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day07-posting-parser"
+     "label": "4 rooms",
+     "width": 66.7,
+     "value": "44",
+     "mine": false
     },
     {
-      "date": "2026-12-28",
-      "title": "Split a small GPT into 8 experts",
-      "text": "Trained on 183,220 H-1B filings, it got 4% better at predicting new ones for the same work. A random table beat the learned router, and counting words still named the occupation best: 68.6% against 66.9%.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day06-mixture-of-experts"
+     "label": "8 rooms",
+     "width": 100.0,
+     "value": "66",
+     "mine": true
     },
     {
-      "date": "2026-12-27",
-      "title": "Trained a small GPT from scratch",
-      "text": "It learned from the job descriptions of 751 occupations. Shown a line from a job it had never seen, it picked the right one of ten 62.4% of the time. Matching words got 64.4%, and both together 74.9%.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day05-mini-gpt"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "Rebuilt the meeting scheduler",
-      "text": "Change the rooms, the order or the clearance rule and the day redraws. It also says why each meeting didn't fit.",
-      "link": "https://akbknight.github.io/scheduling-optimizer/"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "A report that tests its own forecast",
-      "text": "It turns a CSV into one page. On U.S. retail sales its forecast was off by 1.58%, against 2.16% for the best simple guess.",
-      "link": "https://akbknight.github.io/ai-strategic-briefing/"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Put the filings on a map",
-      "text": "307,105 labor filings on 1,483 tiles, so you can see where a job title is hired and what it pays there.",
-      "link": "https://github.com/akbknight/akbknight.github.io"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Find the 15 schools most like yours",
-      "text": "Type a university's name and get its closest peers, with where it leads and where it trails. The data is the College Scorecard.",
-      "link": "https://github.com/akbknight/college-peer-report"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Built self-attention from scratch",
-      "text": "It sorted job titles right 81.1% of the time. Averaging the words got 81.0%.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day04-self-attention"
-    },
-    {
-      "date": "2026-12-24",
-      "title": "Built a small neural net in numpy",
-      "text": "81.8% right, against 81.2% for the simple model. Adding the employer's name helped more, by 1.9 points.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day03-numpy-net"
-    },
-    {
-      "date": "2026-12-23",
-      "title": "Checked whether more data would help",
-      "text": "Going from 100,000 filings to 153,949 took the model from 81.8% to 82.1%. The employer's name took it to 83.8%.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day02-learning-curves"
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Taught a model to read job titles",
-      "text": "81.2% right on filings from later months, with 12 kinds of work to choose from.",
-      "link": "https://github.com/akbknight/winter-ai-30/tree/main/day01-lca-baseline"
+     "label": "20 rooms",
+     "width": 100.0,
+     "value": "66",
+     "mine": false
     }
-  ],
-  "email": "ak8335a@american.edu",
-  "pay_intro": "Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles in the lookup.",
-  "map_note": "Each tile is 80 kilometers across. I placed a filing by the ZIP code of the workplace, or by its county when the Census Bureau has no area for that ZIP. The 793 filings in Alaska, Hawaii and the island territories count in the numbers but aren't on the map.",
-  "projects_intro": "In two of these, a simple answer did as well as my model or better. I left that in."
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "photos/columns.jpg",
+   "w": 900,
+   "h": 1200,
+   "alt": "Morning light between the marble columns of the Lincoln Memorial, with the Washington Monument far behind",
+   "name": "Lincoln Memorial"
+  },
+  {
+   "file": "photos/bridge.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "A rusted truss bridge over gray water under heavy cloud",
+   "name": "Old truss bridge"
+  },
+  {
+   "file": "photos/train.jpg",
+   "w": 900,
+   "h": 1200,
+   "alt": "A blue and red Amtrak locomotive, number 318, stopped at a platform",
+   "name": "Amtrak 318"
+  },
+  {
+   "file": "photos/lanterns.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Giant glowing jellyfish lanterns at night",
+   "name": "Lanterns at the National Zoo"
+  }
+ ],
+ "outside": "I take a lot of photos around Washington and put them on <a href=\"https://www.pexels.com/@akbknight/\">Pexels</a>, free to use. I also wrote a novella, <a href=\"https://www.amazon.com/dp/B0FCMZW2N1\">Dawn's Hunger</a>.",
+ "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
+ "log": [
+  {
+   "date": "2026-12-29",
+   "title": "Read the pay and the workplace from job postings",
+   "text": "Rules and two small models running on a laptop read the base pay from 200 new postings about equally well: 87.0%, 87.5% and 88.0% exactly right. For remote, hybrid or on-site, NVIDIA's Nemotron won, 70.5% against 39.5% for the rules.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day07-posting-parser"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Split a small GPT into 8 experts",
+   "text": "Trained on 183,220 H-1B filings, it got 4% better at predicting new ones for the same work. A random table beat the learned router, and counting words still named the occupation best: 68.6% against 66.9%.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day06-mixture-of-experts"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Trained a small GPT from scratch",
+   "text": "It learned from the job descriptions of 751 occupations. Shown a line from a job it had never seen, it picked the right one of ten 62.4% of the time. Matching words got 64.4%, and both together 74.9%.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day05-mini-gpt"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Rebuilt the meeting scheduler",
+   "text": "Change the rooms, the order or the clearance rule and the day redraws. It also says why each meeting didn't fit.",
+   "link": "https://akbknight.github.io/scheduling-optimizer/"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "A report that tests its own forecast",
+   "text": "It turns a CSV into one page. On U.S. retail sales its forecast was off by 1.58%, against 2.16% for the best simple guess.",
+   "link": "https://akbknight.github.io/ai-strategic-briefing/"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Put the filings on a map",
+   "text": "307,105 labor filings on 1,483 tiles, so you can see where a job title is hired and what it pays there.",
+   "link": "https://github.com/akbknight/akbknight.github.io"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Find the 15 schools most like yours",
+   "text": "Type a university's name and get its closest peers, with where it leads and where it trails. The data is the College Scorecard.",
+   "link": "https://github.com/akbknight/college-peer-report"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Built self-attention from scratch",
+   "text": "It sorted job titles right 81.1% of the time. Averaging the words got 81.0%.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day04-self-attention"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Built a small neural net in numpy",
+   "text": "81.8% right, against 81.2% for the simple model. Adding the employer's name helped more, by 1.9 points.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day03-numpy-net"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Checked whether more data would help",
+   "text": "Going from 100,000 filings to 153,949 took the model from 81.8% to 82.1%. The employer's name took it to 83.8%.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day02-learning-curves"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Taught a model to read job titles",
+   "text": "81.2% right on filings from later months, with 12 kinds of work to choose from.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day01-lca-baseline"
+  }
+ ],
+ "email": "ak8335a@american.edu",
+ "pay_intro": "Before an employer can hire someone on an H-1B visa, it has to tell the Labor Department the job title and the pay. Those filings are public. I took 307,898 of them, from April to September 2026, and put 1,130 job titles in the lookup.",
+ "map_note": "Each tile is 80 kilometers across. I placed a filing by the ZIP code of the workplace, or by its county when the Census Bureau has no area for that ZIP. The 793 filings in Alaska, Hawaii and the island territories count in the numbers but aren't on the map.",
+ "projects_intro": "In two of these, a simple answer did as well as my model or better. I left that in."
 }
