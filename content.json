@@ -241,6 +241,12 @@
  "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
  "log": [
   {
+   "date": "2026-12-30",
+   "title": "Read what job postings say about visa sponsorship",
+   "text": "A phrase list and two small models running on a laptop read the sponsorship line in 200 new postings. Qwen did best: 92.5% right, and never wrong when it said no or yes. The phrase list got 90.5%. Of 62,765 postings, 27% say no, and most of those ask for citizenship or a clearance without mentioning a visa.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day08-sponsorship-line"
+  },
+  {
    "date": "2026-12-29",
    "title": "Read the pay and the workplace from job postings",
    "text": "Rules and two small models running on a laptop read the base pay from 200 new postings about equally well: 87.0%, 87.5% and 88.0% exactly right. For remote, hybrid or on-site, NVIDIA's Nemotron won, 70.5% against 39.5% for the rules.",
