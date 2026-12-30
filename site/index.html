@@ -128,7 +128,7 @@
         <h3>U.S. Embassy New Delhi</h3>
         <p>Business Analyst<br>November 2022 to September 2025</p>
       </header>
-      <ul><li>Forecast weekly visa demand by category from 10 years of application data, using SQL and Python, so managers had a basis for staffing decisions in peak season.</li><li>Replaced a manual complaint log with an intake workflow in Power Apps, Power Automate and SharePoint.</li><li>Deployed vetting software across U.S. diplomatic posts in India.</li><li>Built a Power Apps portal for IT device requests, upgrades and retirements, which made the hardware inventory more accurate.</li></ul>
+      <ul><li>Built a seasonal ARIMA model in Python on 10 years of the Embassy&#39;s visa data to forecast applications by visa type. It showed which departments needed cross-training and staffing changes, and daily intake rose 25%, from about 1,200 to about 1,500 applications.</li><li>Took the model to the consulates in Chennai, Kolkata and Hyderabad and to the visa teams in Rome and Nairobi: handed over the code, wrote the user manual and trained the staff.</li><li>Built a Power Apps platform for IT operations: barcode inventory for 23 agency offices, which cut the CDC office&#39;s audit from two days to two hours, a repair ticket tracker that gave every repair an owner, and a purchase approval flow.</li></ul>
     </article>
     <article class="job">
       <header>
@@ -142,18 +142,62 @@
         <h3>MS Star Computers</h3>
         <p>Software Application Developer<br>July 2018 to November 2021</p>
       </header>
-      <ul><li>Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.</li><li>Handled hardware requirements, vendor orders and workstation setup for regional centers.</li></ul>
+      <ul><li>Built a learning app in Flutter and SQL for schools that had to teach from home during COVID-19.</li><li>Collected and negotiated vendor quotes for client office setups, then bought, installed and supported the hardware.</li></ul>
     </article>
     <article class="job">
       <header><h3>School</h3></header>
-      <ul><li>American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.</li><li>Maharishi Dayanand University, India. Bachelor of Technology in Computer Science and Engineering, 2021.</li></ul>
+      <ul><li>American University, Kogod School of Business. STEM-designated MBA, full time, graduating May 2027.</li><li>Maharshi Dayanand University, Rohtak, India. Bachelor of Technology in Computer Science and Engineering, 2021.</li></ul>
     </article>
   </div>
 </section>
 
 <section id="projects" class="wrap">
   <h2>Projects</h2>
-  <p class="intro">In two of these, a simple answer did as well as my model or better. I left that in.</p>
+  <p class="intro">Some of these didn&#39;t go my way: a plain forecast did as well as my model, and the most accurate forecast left the shelf empty most often. I left that in.</p>
+  <article class="project">
+    <div>
+      <h3>3 of 4 foundations around Washington won&#39;t read your application</h3>
+      <p>I read the newest tax returns of 3,466 private foundations in DC, Maryland and Virginia. 2,588 only give to charities they already picked, so the search covers the 878 that take applications. Foundations type charity names by hand, so a charity looks new when its name changes. A model I trained on 212,111 grants finds 64 of 100 changed names and is right 86 times in 100. Comparing the letters, just as carefully, finds 11.</p>
+      <p class="links"><a href="https://akbknight.github.io/foundation-finder/">Search the foundations</a> <a href="https://github.com/akbknight/foundation-finder">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Charities with a new name found, of 100, at the same accuracy. Higher is better.</caption>
+      <tbody><tr class="mine"><th scope="row">My model, 15 clues</th><td><i style="width:64.0%"></i></td><td>64</td></tr><tr><th scope="row">Comparing letters, strict</th><td><i style="width:11.0%"></i></td><td>11</td></tr><tr><th scope="row">Same spelling only</th><td><i style="width:0.0%"></i></td><td>0</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
+      <h3>My most accurate forecast ran out in 44 of 100 weeks</h3>
+      <p>I replayed 26 weeks of orders at a British gift shop, 2,720 products, with eight forecasts and two weeks for an order to arrive. The forecast with the smallest error left the shelf empty most often. Ordering enough for 19 weeks in 20 cut that to 7 in 100, but it kept six times the stock, so which one is cheaper depends on what stock costs you.</p>
+      <p class="links"><a href="https://akbknight.github.io/inventory-twin/">See the stock room</a> <a href="https://github.com/akbknight/inventory-twin">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Weeks the shelf was empty, of 100. Lower is better.</caption>
+      <tbody><tr class="mine"><th scope="row">My model, smallest error</th><td><i style="width:44.0%"></i></td><td>44</td></tr><tr><th scope="row">Same weeks last year</th><td><i style="width:41.0%"></i></td><td>41</td></tr><tr><th scope="row">Average of the last 13 weeks</th><td><i style="width:37.0%"></i></td><td>37</td></tr><tr class="mine"><th scope="row">My model, enough 19 weeks in 20</th><td><i style="width:7.0%"></i></td><td>7</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
+      <h3>My AI gave a start date for 73 of 90 rules that don&#39;t have one</h3>
+      <p>I built a reader for 2,350 new federal rules that runs on one laptop with an 8 GB graphics card, and asked it 288 questions. 90 were traps: proposals with no start date yet. Qwen 3 8B gave a date for 73 of them. With code that checks every quoted sentence, and a second model for the answers that fail, the smallest model went from 202 to 266 right.</p>
+      <p class="links"><a href="https://akbknight.github.io/laptop-rule-reader/">See the results</a> <a href="https://github.com/akbknight/laptop-rule-reader">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Questions answered right, of 288. Higher is better.</caption>
+      <tbody><tr class="mine"><th scope="row">Small model, checks and a second model</th><td><i style="width:92.4%"></i></td><td>266</td></tr><tr><th scope="row">Best model alone</th><td><i style="width:91.0%"></i></td><td>262</td></tr><tr><th scope="row">Qwen 3 8B alone</th><td><i style="width:72.2%"></i></td><td>208</td></tr><tr><th scope="row">Small model alone</th><td><i style="width:70.1%"></i></td><td>202</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
+      <h3>Not one of 100 AI briefings had its numbers right</h3>
+      <p>I gave two small AI models a table of U.S. retail sales and asked for a four-sentence briefing, 50 times each. The latest month was always right. The change from a year earlier, the 12-month average and the total for 2025 were wrong every time, and they looked fine. With the numbers worked out first, the same models got all 100 right, so now Python does the arithmetic and checks every number before a sentence goes out.</p>
+      <p class="links"><a href="https://akbknight.github.io/ai-briefing-checker/">See the briefings</a> <a href="https://github.com/akbknight/ai-briefing-checker">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Briefings with every number right, of 100. Higher is better.</caption>
+      <tbody><tr class="mine"><th scope="row">Python does the arithmetic first</th><td><i style="width:100.0%"></i></td><td>100</td></tr><tr><th scope="row">The model reads the table</th><td><i style="width:0.0%"></i></td><td>0</td></tr></tbody>
+    </table>
+  </article>
   <article class="project">
     <div>
       <h3>The simple sales forecast was just as good</h3>
@@ -163,17 +207,6 @@
     <table class="bars">
       <caption>Average error over four years. Lower is better.</caption>
       <tbody><tr class="mine"><th scope="row">My seasonal model</th><td><i style="width:13.9%"></i></td><td>1.52%</td></tr><tr><th scope="row">Last month plus the usual change</th><td><i style="width:14.0%"></i></td><td>1.54%</td></tr><tr><th scope="row">Same month last year</th><td><i style="width:23.7%"></i></td><td>2.60%</td></tr><tr><th scope="row">A trend line through all the years</th><td><i style="width:100.0%"></i></td><td>10.97%</td></tr></tbody>
-    </table>
-  </article>
-  <article class="project">
-    <div>
-      <h3>One median edged out seven models</h3>
-      <p>I took 93,638 grants from IRS Form 990 filings, 2019 to 2021, and tried to predict the size of a foundation's next grant. The foundation's own median grant came closer than all seven models I tested, and every one missed by a lot. The dashboard says not to budget with them.</p>
-      <p class="links"><a href="https://akbknight.github.io/irs990-grant-dashboard/">See the dashboard</a> <a href="https://github.com/akbknight/irs990-grant-dashboard">Code</a> </p>
-    </div>
-    <table class="bars">
-      <caption>Average miss per grant in 2020. Lower is better.</caption>
-      <tbody><tr><th scope="row">The foundation&#39;s own median</th><td><i style="width:71.0%"></i></td><td>$72,462</td></tr><tr class="mine"><th scope="row">My best model, a regression</th><td><i style="width:71.1%"></i></td><td>$72,635</td></tr><tr><th scope="row">One median for every foundation</th><td><i style="width:75.3%"></i></td><td>$76,889</td></tr><tr class="mine"><th scope="row">My worst model</th><td><i style="width:100.0%"></i></td><td>$102,106</td></tr></tbody>
     </table>
   </article>
   <article class="project">

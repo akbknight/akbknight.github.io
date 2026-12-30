@@ -33,7 +33,7 @@ def commit(folder, words):
     git = lambda *a: subprocess.run([GIT, "-C", str(folder), *a], capture_output=True, text=True, encoding="utf-8")
     git("add", "-A")
     if not git("status", "--porcelain").stdout.strip(): return print(folder.name, "has nothing new")
-    done = git("commit", "-m", f"{words}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
+    done = git("commit", "-m", f"{words}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
     print(folder.name, "committed" if done.returncode == 0 else done.stderr)
 
 
