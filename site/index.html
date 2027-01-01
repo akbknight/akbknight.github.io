@@ -156,6 +156,17 @@
   <p class="intro">Some of these didn&#39;t go my way: a plain forecast did as well as my model, and the most accurate forecast left the shelf empty most often. I left that in.</p>
   <article class="project">
     <div>
+      <h3>Giving hit a record in 2025 and didn&#39;t make up for the cuts</h3>
+      <p>I went through the tax returns of America's foundations and charities. 393 charities that work abroad got $2.12 billion less from governments in 2025, and all their givers together gave them $605 million more. Foundations gave 16.5% more than the year before, but more of it went to other funds than to any cause. You can look up 1,000 givers and 3,000 charities.</p>
+      <p class="links"><a href="https://akbknight.github.io/who-gives/">See who gives</a> <a href="https://github.com/akbknight/who-gives">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>393 charities that work abroad, 2025 against 2024, in millions of dollars.</caption>
+      <tbody><tr class="mine"><th scope="row">Governments gave less</th><td><i style="width:100.0%"></i></td><td>2,124</td></tr><tr><th scope="row">Everybody else gave more</th><td><i style="width:26.1%"></i></td><td>555</td></tr><tr><th scope="row">Foundations gave more</th><td><i style="width:2.4%"></i></td><td>50</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
       <h3>3 of 4 foundations around Washington won&#39;t read your application</h3>
       <p>I read the newest tax returns of 3,466 private foundations in DC, Maryland and Virginia. 2,588 only give to charities they already picked, so the search covers the 878 that take applications. Foundations type charity names by hand, so a charity looks new when its name changes. A model I trained on 212,111 grants finds 64 of 100 changed names and is right 86 times in 100. Comparing the letters, just as carefully, finds 11.</p>
       <p class="links"><a href="https://akbknight.github.io/foundation-finder/">Search the foundations</a> <a href="https://github.com/akbknight/foundation-finder">Code</a> </p>
@@ -196,6 +207,28 @@
     <table class="bars">
       <caption>Briefings with every number right, of 100. Higher is better.</caption>
       <tbody><tr class="mine"><th scope="row">Python does the arithmetic first</th><td><i style="width:100.0%"></i></td><td>100</td></tr><tr><th scope="row">The model reads the table</th><td><i style="width:0.0%"></i></td><td>0</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
+      <h3>A plain model with 330 examples caught up with ten AI models</h3>
+      <p>Ten AI models on my laptop sorted 4,000 job titles into 12 kinds of work. The best one got 70.7% right without an example. A logistic regression is as good after about 330 labeled filings and gets 81.8% with 226,600. A small net that learned from Qwen's answers is about as good as Qwen and sorts 12,850 titles a second instead of 8.</p>
+      <p class="links"><a href="https://akbknight.github.io/five-tests/">See the five tests</a> <a href="https://github.com/akbknight/five-tests">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Titles sorted correctly. Higher is better.</caption>
+      <tbody><tr class="mine"><th scope="row">Logistic regression, 226,600 filings</th><td><i style="width:81.8%"></i></td><td>81.8%</td></tr><tr><th scope="row">Best of ten AI models</th><td><i style="width:70.7%"></i></td><td>70.7%</td></tr><tr class="mine"><th scope="row">Small net taught by Qwen3 8B</th><td><i style="width:69.7%"></i></td><td>69.7%</td></tr><tr><th scope="row">Qwen3 8B</th><td><i style="width:69.2%"></i></td><td>69.2%</td></tr></tbody>
+    </table>
+  </article>
+  <article class="project">
+    <div>
+      <h3>It found 94 of 101 postings that say no to a visa, and 4 of 12 that say yes</h3>
+      <p>HireSignal reads a job posting and tells you what it says about visas, pay, the office and experience. It counts which of its skills you have and shows the sentence behind every answer. This first version is rules only, with no AI model. I tested it on postings the rules weren't built on.</p>
+      <p class="links"><a href="https://akbknight.github.io/hiresignal/">Try a posting</a> <a href="https://github.com/akbknight/hiresignal">Code</a> </p>
+    </div>
+    <table class="bars">
+      <caption>Read correctly, of 100. Higher is better.</caption>
+      <tbody><tr class="mine"><th scope="row">Visa line</th><td><i style="width:90.5%"></i></td><td>90.5</td></tr><tr class="mine"><th scope="row">Skills</th><td><i style="width:88.0%"></i></td><td>88</td></tr><tr class="mine"><th scope="row">Base pay</th><td><i style="width:87.0%"></i></td><td>87</td></tr><tr class="mine"><th scope="row">Office, when it answers</th><td><i style="width:84.0%"></i></td><td>84</td></tr></tbody>
     </table>
   </article>
   <article class="project">
