@@ -345,6 +345,12 @@
  "source": "I kept certified, full-time filings and used the lowest pay each employer offered, before any bonus. A title is listed if at least 20 filings from 3 employers used it. One filing can cover several workers. Jobs without a sponsored worker aren't in here, so the same title may pay more or less elsewhere. Source: <a href=\"https://www.dol.gov/agencies/eta/foreign-labor/performance\">U.S. Department of Labor, LCA disclosure data</a>, fiscal year 2026, Q3 and Q4. Outlines and ZIP locations: U.S. Census Bureau. <a href=\"https://github.com/akbknight/akbknight.github.io/blob/main/tools/pay.sql\">Read the SQL</a>.",
  "log": [
   {
+   "date": "2027-01-01",
+   "title": "Which skills show up together in job postings",
+   "text": "In 8,492 U.S. job postings for analyst, analytics and data roles, Excel and SQL are asked for most, and skills come in groups: 81% of the postings that ask for Python also ask for SQL, and 65% of those that ask for Power BI do too.",
+   "link": "https://github.com/akbknight/winter-ai-30/tree/main/day10-skills-together"
+  },
+  {
    "date": "2026-12-31",
    "title": "Rewrite resume bullets for a job, with a truth check",
    "text": "Asked to match a posting and use its keywords, two small models running on a laptop made something up in 92 of 100 bullet rewrites. Told to use only the bullet's facts, they mostly copied it. A checker caught 86 of the 93 made-up rewrites and never flagged a true one, and leaving the bullet alone did best.",
