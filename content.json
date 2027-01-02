@@ -58,6 +58,41 @@
  ],
  "projects": [
   {
+   "title": "Giving hit a record in 2025 and didn't make up for the cuts",
+   "text": "I went through the tax returns of America's foundations and charities. 393 charities that work abroad got $2.12 billion less from governments in 2025, and all their givers together gave them $605 million more. Foundations gave 16.5% more than the year before, but more of it went to other funds than to any cause. You can look up 1,000 givers and 3,000 charities.",
+   "links": [
+    [
+     "See who gives",
+     "https://akbknight.github.io/who-gives/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/who-gives"
+    ]
+   ],
+   "caption": "393 charities that work abroad, 2025 against 2024, in millions of dollars.",
+   "bars": [
+    {
+     "label": "Governments gave less",
+     "width": 100.0,
+     "value": "2,124",
+     "mine": true
+    },
+    {
+     "label": "Everybody else gave more",
+     "width": 26.1,
+     "value": "555",
+     "mine": false
+    },
+    {
+     "label": "Foundations gave more",
+     "width": 2.4,
+     "value": "50",
+     "mine": false
+    }
+   ]
+  },
+  {
    "title": "3 of 4 foundations around Washington won't read your application",
    "text": "I read the newest tax returns of 3,466 private foundations in DC, Maryland and Virginia. 2,588 only give to charities they already picked, so the search covers the 878 that take applications. Foundations type charity names by hand, so a charity looks new when its name changes. A model I trained on 212,111 grants finds 64 of 100 changed names and is right 86 times in 100. Comparing the letters, just as carefully, finds 11.",
    "links": [
@@ -200,6 +235,88 @@
      "width": 0.0,
      "value": "0",
      "mine": false
+    }
+   ]
+  },
+  {
+   "title": "A plain model with 330 examples caught up with ten AI models",
+   "text": "Ten AI models on my laptop sorted 4,000 job titles into 12 kinds of work. The best one got 70.7% right without an example. A logistic regression is as good after about 330 labeled filings and gets 81.8% with 226,600. A small net that learned from Qwen's answers is about as good as Qwen and sorts 12,850 titles a second instead of 8.",
+   "links": [
+    [
+     "See the five tests",
+     "https://akbknight.github.io/five-tests/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/five-tests"
+    ]
+   ],
+   "caption": "Titles sorted correctly. Higher is better.",
+   "bars": [
+    {
+     "label": "Logistic regression, 226,600 filings",
+     "width": 81.8,
+     "value": "81.8%",
+     "mine": true
+    },
+    {
+     "label": "Best of ten AI models",
+     "width": 70.7,
+     "value": "70.7%",
+     "mine": false
+    },
+    {
+     "label": "Small net taught by Qwen3 8B",
+     "width": 69.7,
+     "value": "69.7%",
+     "mine": true
+    },
+    {
+     "label": "Qwen3 8B",
+     "width": 69.2,
+     "value": "69.2%",
+     "mine": false
+    }
+   ]
+  },
+  {
+   "title": "It found 94 of 101 postings that say no to a visa, and 4 of 12 that say yes",
+   "text": "HireSignal reads a job posting and tells you what it says about visas, pay, the office and experience. It counts which of its skills you have and shows the sentence behind every answer. This first version is rules only, with no AI model. I tested it on postings the rules weren't built on.",
+   "links": [
+    [
+     "Try a posting",
+     "https://akbknight.github.io/hiresignal/"
+    ],
+    [
+     "Code",
+     "https://github.com/akbknight/hiresignal"
+    ]
+   ],
+   "caption": "Read correctly, of 100. Higher is better.",
+   "bars": [
+    {
+     "label": "Visa line",
+     "width": 90.5,
+     "value": "90.5",
+     "mine": true
+    },
+    {
+     "label": "Skills",
+     "width": 88.0,
+     "value": "88",
+     "mine": true
+    },
+    {
+     "label": "Base pay",
+     "width": 87.0,
+     "value": "87",
+     "mine": true
+    },
+    {
+     "label": "Office, when it answers",
+     "width": 84.0,
+     "value": "84",
+     "mine": true
     }
    ]
   },
